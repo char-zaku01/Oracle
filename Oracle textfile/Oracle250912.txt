@@ -1,0 +1,189 @@
+< 사용 권한 >
+1. 시스템 권한 - 데이터베이스 관리자(DBA)가 시스템을 관리하기 위해 갖는 권한
+2. 사용자 권한 - DBA로부터 부여 받은 일반 사용자의 권한
+
+< 시스템 권한 >
+1. 사용자의 생성과 제거, 사용자에게 권한은 부여하고 회수, 자원과 객체의 관리 등과 같이 DB를 관리할 수 있는 권한
+2. DBA(DataBaseAddministrator) 권한
+
+< 시스템 권한의 종류 >
+1. create session: DB 접속 권한
+2. create table: 테이블에 대한 전반적인 권한
+3. create view: 뷰에 대한 전반적인 권한
+4. create sequence: 시퀀스에 대한 전반적인 권한
+5. create user: 사용자의 생성 권한
+
+< 객체 권한 >
+- 객체: 테이블, 뷰, 시퀀스, 인덱스 . . .
+1. create: table, view, sequence, index
+2. alter: table, sequence
+3. drop: table, view, sequence, index
+4. insert: table, view
+5. update: table, view 
+6. delete: table, view
+7. select: table, view, sequence
+
+- index: table
+- references: table
+- execute: procedure
+
+< 테이블 스페이스 (table space) >
+- 테이블, 뷰, 시퀀스, 인덱스 등의 객체가 저장되는 물리적인 공간
+- DBA가 가지는 권한
+
+< 데이터 사전의 종류 >
+1. user_XXX: 일반 사용자가 확인할 수 있는 데이터 사전
+2. all_XXX: 일반 사용자와 권한을 부여받은 객체에 대해 확인할 수 있는 데이터 사전
+3. dba_XXX: DBA가 확인할 수 있는 데이터 사전
+
+< 사용자 생성 명령 형식 >
+create user 사용자명 identified by 비밀번호;
+
+< 권한 부여 명령 형식 >
+1. grant 권한명 to 사용자명;
+- 모든 객체에 대한 권한을 부여할 때
+- ex) grant create session, create table to user01;
+2. grant 권한명 on 객체명 to 사용자명;
+- 특정 객체에 대한 권한을 부여할 때
+- ex) grant select on hm01.emp to user01;
+- 실무에서 많이 사용하는 방법
+3. grant 권한명 on 객체명 to public;
+- 모든 사용자에게 권한을 부여할 때
+
+< 권한 회수 명령 형식 >
+1. revoke 권한명 from 사용자명;
+- 모든 객체에 대한 권한을 회수할 때
+- ex) revoke create table from user01;
+2. revoke 권한명 on 객체명 from 사용자명;
+- 특정 객체에 대한 권한을 회수할 때
+- 실무에서 많이 사용하는 방법
+- ex) revoke select on hm01.emp from user01;
+3. revoke 권한명 on 객체명 from public;
+- public으로 부여한 권한을 모든 사용자에게서 회수할 때
+
+< 권한을 부여할 때 사용하는 2가지 옵션 >
+1. with grant option
+- 권한을 부여받은 사용자가 다른 사용자에게 다시 권한을 부여할 수 있는 옵션
+2. public
+- 모든 사용자에게 한꺼번에 권한을 부여할 수 있는 옵션
+
+< 사용자 제거 명령 형식  >
+drop user 사용자명;
+
+##########################################################################################################################
+< 롤(Role) 권한 >
+1. 권한들의 묶음 
+2. 다양한 권한을 효과적으로 사용하고, 관리할 수 있도록 여러가지 권한들을 묶어 놓은 것.
+3. DBA 권한을 가진 사용자만 사용이 가능함.
+4. Oracle에만 있는 기능
+
+< 롤 권한의 종류 >
+1. 시스템 정의 롤
+- Oracle에서 미리 정의해 놓은 롤 권한
+- 권한의 묶음이 너무 커서 실무에서 거의 사용하지 않음.
+1) connect: DB 접속과 관련된 권한의 묶음
+-  create session, create table, create view, create sequence, create synonym, create cluster, create database link . . .
+2) resource: 객체의 생성과 관련된 권한의 묶음
+- create session, create table, create view, create sequence, create cluster, create procedure, create trigger . . .
+3) dba: 시스템 관리에 필요한 DBA의 모든 권한의 묶음
+- with grant option에 있는 모든 권한, create user, grant, revoke
+
+2. 사용자 정의 롤
+- 사용자(DBA)가 직접 정의해서 사용하는 롤 권한.
+- 시스템 정의 롤은 권한의 묶음이 너무 커서 실무에서는 거의 사용하지 않고, 대부분의 경우에는 사용자 정의 롤을 생성하여 사용함.
+
+< Synonym (동의어) >
+- 데이터베이스의 객체에 대한 별칭
+- 부여받은 권한을 사용할 때 원본사용자명.테이블명으로 사용하는 것이 불편하므로, 이 이름을 간단한 별칭으로 만들어서 사용하는 것
+
+< 동의어의 종류 >
+1. 전용 동의어
+- 사용자가 직접 생성하여 사용하는 동의어
+- 객체에 대한 권한을 부여받은 사용자가 직접 정의하여 사용하는 동의어
+- create synonym 권한이 있어야 함.
+
+2. 공용 동의어
+- 전체 사용자가 사용할 수 있도록 하는 동의어
+- 권한을 주는 사용자가 생성하는 동의어
+- 오직 DBA 권한을 가진 사용자만 생성이 가능
+- public을 붙여서 생성함
+
+< 동의어 생성 형식  >
+1. 전용 동의어 형식
+create synonym 동의어명 for 사용자명.객체명
+
+2. 공용 동의어 형식
+create public synonym 동의어명 for 사용자명.객체명;
+
+< 동의어 데이터 사전 >
+1. 사용자 동의어 확인 
+select * from user_synonyms;
+
+2. 모든 동의어 확인 
+select * from all_synonyms where synonym_name = 동의어명;
+
+< 동의어 삭제 >
+- 동의어를 삭제해도 권한까지 삭제된 것은 아님.
+1. 전용 동의어 삭제
+- 권한을 부여받은 사용자(전용 동의어를 만든 사용자)에서 삭제를 해야 함.
+drop synonym 동의어명;
+
+2. 공용 동의어 삭제
+- DBA(권한을 부여하는 사용자)에서 삭제를 해야 함.
+drop public synonym 동의어명;
+
+##########################################################################################################################
+< PL/SQL >
+- Procedural Language SQL
+- SQL만으로는 구현하기 어려운 작업을 처리하기 위한 SQL 언어
+- 변수, 조건문, 반복문, 예외처리 등의 다양한 프로그래밍 방법을 사용할 수 있도록 만든 SQL이다.
+
+< PL/SQL의 장점 >
+- 변수, 상수 등을 사용할 수 있음
+- 조건에 따른 조건문을 사용할 수 있음
+- 반복문을 통한 반복적인 SQL문을 처리할 수 있음
+- 예외처리를 통해서 예외상황에 대한 처리를 할 수 있음
+
+< PL/SQL의 형식 >
+- 선언부, 실행부, 예외처리부
+declare	  -선언부(선택) - 변수와 상수의 선언
+begin	  -실행부(필수) - 조건문,반복문,함수 정의, 출력, 값할당, SQL문 사용 등의 프로그래밍의 모든 내용을 작성
+exception   -예외처리부(선택) - 실행부에서 예외가 발생했을 때의 처리
+end;	  -PL/SQL의 끝(필수)
+/	  -실행(필수)
+
+< PL/SQL의 규칙 >
+1. 실행문 뒤에는 반드시 ;(세미콜론)을 붙여야 함.
+2. PL/SQL의 끝에는 end;를 사용해야 함.
+3. PL/SQL을 실행할 때는 /를 사용해야 함.
+4. 출력할 때는 출력함수인 dbms_ouput.put_line() 함수를 사용해야 함.
+5. 출력함수를 사용하기 전에는 최초 한번은 반드시 set setveroutput on; 명령을 실행해야 함.
+
+< PL/SQL의 변수 명명법 >
+1. 영어, 한글, 숫자, 기호(_ , $ , #) 사용 가능
+2. 숫자는 첫글자로는 사용 불가
+3. 공백 사용 불가
+4. 예약어 사용 불가
+5. 영어 대소문자를 구분하지 않음.
+6. 최대 30Byte까지 사용이 가능
+- 권장: 한글은 사용하지 않을 것, 기호는 _만 사용할 것, 변수명 앞에는 v_를 붙여서 사용할 것.
+- 상수를 선언할 때는 constant 키워드를 사용함.
+
+< PL/SQL의 연산자 >
+1. 기본적으로 SQL 연산자의 사용법을 따름.
+2. PL/SQL에서는 대입 연산자로 := (대입, 할당)로 사용
+
+< PL/SQL의 변수의 타입 >
+1. 스칼라 타입 (scalar type)
+- PL/SQL 안에서 직접 변수를 선언하는 데이터 타입
+- 기본적으로 SQL의 데이터 타입과 유사함.
+- 정수: number(자릿수), 실수: number(전체자릿수, 소수점자릿수), 문자열: varchar2(자릿수), 날짜: date
+- 논리형: boolean(참과 거짓의 두 가지 값을 갖는 데이터 타입)이 추가됨.
+
+2. 레퍼런스 타입(reference type)
+- 기존 테이블의 변수 타입을 참조하는 데이터 타입
+1) 테이블의 1개 컬럼 참조
+- 테이블명.컬럼명%type
+
+2) 테이블의 전체 컬럼을 참조
+- 테이블명%rowtype

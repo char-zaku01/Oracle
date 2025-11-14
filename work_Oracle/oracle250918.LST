@@ -1,0 +1,541 @@
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+
+6 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+
+7 rows selected.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+         0 SALES                        SEOUL                                                                           
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+
+6 rows selected.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+         0 SALES                        SEOUL                                                                           
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+        11 GUARD                        SEATLE                                                                          
+
+7 rows selected.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+         0 SALES                        SEOUL                                                                           
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+        11 GUARD                        SEATLE                                                                          
+
+7 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+
+7 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+
+7 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+
+8 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+
+8 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+
+8 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+
+8 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+
+8 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+        20 KUKUMPAPA            CLERK                                        1500                    30                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+      1650 LALA                 CLERK                                         980                    20                 
+
+9 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+      1650 LALA                 CLERK                                         980                    20                 
+
+8 rows selected.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+         0 SALES                        SEOUL                                                                           
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+        11 GUARD                        SEATLE                                                                          
+
+7 rows selected.
+
+SQL> delete from dept where dno = 0;
+
+1 row deleted.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+        11 GUARD                        SEATLE                                                                          
+
+6 rows selected.
+
+SQL> delete from dept where dno = 11;
+
+1 row deleted.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+        60 MAKETING                     PUSAN                                                                           
+        70 DRIVE                        SF                                                                              
+
+7 rows selected.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+        60 MAKETING                     PUSAN                                                                           
+        70 DRIVE                        SF                                                                              
+        80 KUNG                         TUNG                                                                            
+        90 ak                           ka                                                                              
+        12 OP                           PO                                                                              
+
+10 rows selected.
+
+SQL> delete from dept where dno = 12;
+
+1 row deleted.
+
+SQL> delete from dept where dno = 90
+  2  
+SQL> delete from dept where dno = 90;
+
+1 row deleted.
+
+SQL> delete from dept where dno = 80;
+
+1 row deleted.
+
+SQL> delete from dept where dno = 70;
+
+1 row deleted.
+
+SQL> delete from dept where dno = 60;
+
+1 row deleted.
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATION                    BOSTON                                                                          
+        50 LOL                          SEOUL                                                                           
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      1000 KANG                 CLERK                                        1100                    10                 
+      2000 CHACHA               ANALYST                                      2100                    20                 
+      3000 APDUHL               MANAGER                                      3100                    30                 
+      4000 KALIO                SALESMAN                                     3100                    40                 
+      1200 QUOKALA              MANAGER                                      2800                    40                 
+      1501 WUNG                 ANALYST                                      1750                    30                 
+      1001 KANG                 CLERK                                        1500                    30                 
+      1650 LALA                 CLERK                                         980                    20                 
+
+8 rows selected.
+
+SQL> drop table emp;
+
+Table dropped.
+
+SQL> drop table dept;
+
+Table dropped.
+
+SQL> select * from salgrade
+  2  
+SQL> select * from salgrade;
+
+     GRADE      LOSAL      HISAL                                                                                        
+---------- ---------- ----------                                                                                        
+         1        700       1200                                                                                        
+         2       1201       1400                                                                                        
+         3       1401       2000                                                                                        
+         4       2001       3000                                                                                        
+         5       3001       9999                                                                                        
+
+SQL> select * from employee where avg(salary);
+select * from employee where avg(salary)
+                             *
+ERROR at line 1:
+ORA-00934: group function is not allowed here 
+
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2695                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5500                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1430                    10                 
+
+14 rows selected.
+
+SQL> select * from emp where dno = 10;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2695                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5500                    10                 
+      7934 MILLER               CLERK                    7782 82/01/23       1430                    10                 
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2695                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5500                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1430                    10                 
+
+14 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2695                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5500                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1430                    10                 
+
+14 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2695                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5500                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1430                    10                 
+
+14 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2695                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5500                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+
+10 rows selected.
+
+SQL> drop table emp;
+
+Table dropped.
+
+SQL> create table emp as select * from employee;
+
+Table created.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> select * from emp where job = 'CLERK';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+SQL> select * from emp where job = 'MANAGER';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+
+SQL> select * from emp where job = 'MANAGE';
+
+no rows selected
+
+SQL> select * from emp where job = 'SALESMAN';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+
+SQL> spool off

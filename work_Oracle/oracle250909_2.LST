@@ -1,0 +1,1342 @@
+SQL> select loc from department;
+
+LOC                                                                                                                     
+--------------------------                                                                                              
+NEW YORK                                                                                                                
+DALLAS                                                                                                                  
+CHICAGO                                                                                                                 
+BOSTON                                                                                                                  
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1* select loc from department
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, dno, manager from employee
+  2* where manager <all (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1   select eno, ename, job, dno, manager from employee
+  2* where manager <all (select manager from employee where ename = 'BLAKE')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7876 ADAMS                CLERK                      20       7788                                                
+      7934 MILLER               CLERK                      10       7782                                                
+      7844 TURNER               SALESMAN                   30       7698                                                
+      7900 JAMES                CLERK                      30       7698                                                
+      7499 ALLEN                SALESMAN                   30       7698                                                
+      7521 WARD                 SALESMAN                   30       7698                                                
+      7654 MARTIN               SALESMAN                   30       7698                                                
+      7902 FORD                 ANALYST                    20       7566                                                
+      7788 SCOTT                ANALYST                    20       7566                                                
+
+9 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, dno, manager from employee
+  2* where manager in (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1   select eno, ename, job, dno, manager from employee
+  2* where manager in (select manager from employee where ename = 'BLAKE')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7782 CLARK                MANAGER                    10       7839                                                
+      7698 BLAKE                MANAGER                    30       7839                                                
+      7566 JONES                MANAGER                    20       7839                                                
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3*  and dno = (select dno from employee where ename = 'FORD')
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3*  and dno = (select dno from employee where ename = 'FORD')
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7788 SCOTT                      7566         20                                                                   
+      7902 FORD                       7566         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE')
+  3* and loc = (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE')
+  3* and loc = (select manager from employee where ename = 'BLAKE')
+and loc = (select manager from employee where ename = 'BLAKE')
+    *
+ERROR at line 3:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE')
+  3* and dno = (select loc from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE')
+  3* and dno = (select loc from employee where ename = 'BLAKE')
+and dno = (select loc from employee where ename = 'BLAKE')
+                  *
+ERROR at line 3:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE')
+  3* and dno = (select loc from department where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE')
+  3* and dno = (select loc from department where ename = 'BLAKE')
+and dno = (select loc from department where ename = 'BLAKE')
+           *
+ERROR at line 3:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager in (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager in (select manager from employee where ename = 'BLAKE')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7782 CLARK                MANAGER                    10       7839                                                
+      7698 BLAKE                MANAGER                    30       7839                                                
+      7566 JONES                MANAGER                    20       7839                                                
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager in (select manager from department where loc = 'CHICAGO')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager in (select manager from department where loc = 'CHICAGO')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7369 SMITH                CLERK                      20       7902                                                
+      7499 ALLEN                SALESMAN                   30       7698                                                
+      7521 WARD                 SALESMAN                   30       7698                                                
+      7566 JONES                MANAGER                    20       7839                                                
+      7654 MARTIN               SALESMAN                   30       7698                                                
+      7698 BLAKE                MANAGER                    30       7839                                                
+      7782 CLARK                MANAGER                    10       7839                                                
+      7788 SCOTT                ANALYST                    20       7566                                                
+      7844 TURNER               SALESMAN                   30       7698                                                
+      7876 ADAMS                CLERK                      20       7788                                                
+      7900 JAMES                CLERK                      30       7698                                                
+      7902 FORD                 ANALYST                    20       7566                                                
+      7934 MILLER               CLERK                      10       7782                                                
+
+13 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager in (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager in (select manager from employee where ename = 'BLAKE')
+manager in (select manager from employee where ename = 'BLAKE')
+*
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager <any (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager <any (select manager from employee where ename = 'BLAKE')
+manager <any (select manager from employee where ename = 'BLAKE')
+*
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager <all (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager <all (select manager from employee where ename = 'BLAKE')
+manager <all (select manager from employee where ename = 'BLAKE')
+*
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from department where loc = 'CHICAGO')
+  3* manager <all (select manager from employee where ename = 'BLAKE')
+SQL> select eno, ename, salary, dno from employee
+  2  where salary = ()
+  3  and dno = ();
+where salary = ()
+                *
+ERROR at line 2:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  where salary = (select avg(salary) from employee)
+  3* and dno in (select dno from employee ename like '%S%')
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2  where salary = (select avg(salary) from employee)
+  3* and dno in (select dno from employee ename like '%S%')
+and dno in (select dno from employee ename like '%S%')
+                                           *
+ERROR at line 3:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  where salary = (select avg(salary) from employee)
+  3* and dno in (select dno from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2  where salary = (select avg(salary) from employee)
+  3* and dno in (select dno from employee where ename like '%S%')
+
+no rows selected
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee)
+  3* and dno in (select dno from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee)
+  3* and dno in (select dno from employee where ename like '%S%')
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7902 FORD                       3000         20                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7566 JONES                      2975         20                                                                   
+      7698 BLAKE                      2850         30                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee)
+  3* and dno in (select dno from employee where ename like '%S%')
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where dno = (select dno from department where loc = 'CHICAGO')
+  3* and manager = (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where dno = (select dno from department where loc = 'CHICAGO')
+  3* and manager = (select manager from employee where ename = 'BLAKE')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7698 BLAKE                MANAGER                    30       7839                                                
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where dno = (select dno from department where loc = 'CHICAGO')
+  3* and manager = (select eno from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where dno = (select dno from department where loc = 'CHICAGO')
+  3* and manager = (select eno from employee where ename = 'BLAKE')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7499 ALLEN                SALESMAN                   30       7698                                                
+      7521 WARD                 SALESMAN                   30       7698                                                
+      7654 MARTIN               SALESMAN                   30       7698                                                
+      7844 TURNER               SALESMAN                   30       7698                                                
+      7900 JAMES                CLERK                      30       7698                                                
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where dno = (select dno from department where loc = 'CHICAGO')
+  3* and manager = (select eno from employee where ename = 'BLAKE')
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, e.dno, manager
+  2   from employee e, department d
+  3   where e.dno = d.dno
+  4   and loc = 'CHICAGO'
+  5*  and manger = (select eno from employee where ename = 'BLAKE') 
+SQL> r
+  1   select eno, ename, job, e.dno, manager
+  2   from employee e, department d
+  3   where e.dno = d.dno
+  4   and loc = 'CHICAGO'
+  5*  and manger = (select eno from employee where ename = 'BLAKE') 
+ and manger = (select eno from employee where ename = 'BLAKE') 
+     *
+ERROR at line 5:
+ORA-00904: "MANGER": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, e.dno, manager
+  2   from employee e, department d
+  3   where e.dno = d.dno
+  4   and loc = 'CHICAGO'
+  5*  and manager = (select eno from employee where ename = 'BLAKE') 
+SQL> r
+  1   select eno, ename, job, e.dno, manager
+  2   from employee e, department d
+  3   where e.dno = d.dno
+  4   and loc = 'CHICAGO'
+  5*  and manager = (select eno from employee where ename = 'BLAKE') 
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7499 ALLEN                SALESMAN                   30       7698                                                
+      7521 WARD                 SALESMAN                   30       7698                                                
+      7654 MARTIN               SALESMAN                   30       7698                                                
+      7844 TURNER               SALESMAN                   30       7698                                                
+      7900 JAMES                CLERK                      30       7698                                                
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3*  and dno = (select dno from employee where ename = 'FORD')
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3*  and dno = (select dno from employee where ename = 'FORD')
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7788 SCOTT                      7566         20                                                                   
+      7902 FORD                       7566         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select eno from employee where ename = 'FORD')
+  3*  and dno = (select dno from employee where ename = 'FORD')
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select eno from employee where ename = 'FORD')
+  3*  and dno = (select dno from employee where ename = 'FORD')
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7369 SMITH                      7902         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2*  where (manager,dno) = (select eno from employee where ename = 'FORD')
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2*  where (manager,dno) = (select eno from employee where ename = 'FORD')
+ where (manager,dno) = (select eno from employee where ename = 'FORD')
+                        *
+ERROR at line 2:
+ORA-00947: not enough values 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2*  where (manager,dno) = (select eno,dno from employee where ename = 'FORD')
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2*  where (manager,dno) = (select eno,dno from employee where ename = 'FORD')
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7369 SMITH                      7902         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2*  where (manager,dno) = (select eno,dno from employee where ename = 'FORD')
+SQL> select eno, ename, salary from employee
+  2  where exists(select * from employee wehre salary >= 3000);
+where exists(select * from employee wehre salary >= 3000)
+                                          *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary from employee
+  2* where exists (select * from employee where salary >= 3000)
+SQL> r
+  1  select eno, ename, salary from employee
+  2* where exists (select * from employee where salary >= 3000)
+
+       ENO ENAME                    SALARY                                                                              
+---------- -------------------- ----------                                                                              
+      7369 SMITH                       800                                                                              
+      7499 ALLEN                      1600                                                                              
+      7521 WARD                       1250                                                                              
+      7566 JONES                      2975                                                                              
+      7654 MARTIN                     1250                                                                              
+      7698 BLAKE                      2850                                                                              
+      7782 CLARK                      2450                                                                              
+      7788 SCOTT                      3000                                                                              
+      7839 KING                       5000                                                                              
+      7844 TURNER                     1500                                                                              
+      7876 ADAMS                      1100                                                                              
+      7900 JAMES                       950                                                                              
+      7902 FORD                       3000                                                                              
+      7934 MILLER                     1300                                                                              
+
+14 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary from employee
+  2* where exists (select * from employee where salary >= 6000)
+SQL> r
+  1  select eno, ename, salary from employee
+  2* where exists (select * from employee where salary >= 6000)
+
+no rows selected
+
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by eno
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by eno
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         4       7566 JONES                      2975         20                                                        
+         6       7698 BLAKE                      2850         30                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         4       7566 JONES                      2975         20                                                        
+         6       7698 BLAKE                      2850         30                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by salary desc)
+  3* where a = 4 or a = 6
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by salary desc)
+  3* where a = 4 or a = 6
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         4       7566 JONES                      2975         20                                                        
+         6       7698 BLAKE                      2850         30                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by salary)
+  3* where a = 4 or a = 6
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by salary)
+  3* where a = 4 or a = 6
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         6       7698 BLAKE                      2850         30                                                        
+         4       7566 JONES                      2975         20                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by salary asc)
+  3* where a = 4 or a = 6
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by salary asc)
+  3* where a = 4 or a = 6
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         6       7698 BLAKE                      2850         30                                                        
+         4       7566 JONES                      2975         20                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by a asc)
+  3* where a = 4 or a = 6
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee order by a asc)
+  3* where a = 4 or a = 6
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         4       7566 JONES                      2975         20                                                        
+         6       7698 BLAKE                      2850         30                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         4       7566 JONES                      2975         20                                                        
+         6       7698 BLAKE                      2850         30                                                        
+
+SQL> r
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+
+         A        ENO ENAME                    SALARY        DNO                                                        
+---------- ---------- -------------------- ---------- ----------                                                        
+         4       7566 JONES                      2975         20                                                        
+         6       7698 BLAKE                      2850         30                                                        
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select *
+  2  from (select rownum a, eno,ename,salary, dno from employee)
+  3  where a = 4 or a = 6
+  4* order by salary desc
+SQL> select eno, ename, e.dno, loc
+  2  from employee e, department d
+  3  where e.dno = d.dno
+  4  and e.dno = 10;
+
+       ENO ENAME                       DNO LOC                                                                          
+---------- -------------------- ---------- --------------------------                                                   
+      7782 CLARK                        10 NEW YORK                                                                     
+      7839 KING                         10 NEW YORK                                                                     
+      7934 MILLER                       10 NEW YORK                                                                     
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, e.dno, loc
+  2  from (select * from employee dno = 10) e, department d
+  3* where e.dno = d.dno
+SQL> r
+  1  select eno, ename, e.dno, loc
+  2  from (select * from employee dno = 10) e, department d
+  3* where e.dno = d.dno
+from (select * from employee dno = 10) e, department d
+                                 *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, e.dno, loc
+  2  from (select * from employee where dno = 10) e, department d
+  3* where e.dno = d.dno
+SQL> r
+  1  select eno, ename, e.dno, loc
+  2  from (select * from employee where dno = 10) e, department d
+  3* where e.dno = d.dno
+
+       ENO ENAME                       DNO LOC                                                                          
+---------- -------------------- ---------- --------------------------                                                   
+      7782 CLARK                        10 NEW YORK                                                                     
+      7839 KING                         10 NEW YORK                                                                     
+      7934 MILLER                       10 NEW YORK                                                                     
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  with
+  2  e as (select * from employee where dno =10)
+  3  d as (select * from department)
+  4  select eno, ename, e.dno, loc
+  5  from e, d
+  6* where e.dno = d.dno
+SQL> r
+  1  with
+  2  e as (select * from employee where dno =10)
+  3  d as (select * from department)
+  4  select eno, ename, e.dno, loc
+  5  from e, d
+  6* where e.dno = d.dno
+d as (select * from department)
+*
+ERROR at line 3:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  with
+  2  e as (select * from employee where dno =10),
+  3  d as (select * from department)
+  4  select eno, ename, e.dno, loc
+  5  from e, d
+  6* where e.dno = d.dno
+SQL> r
+  1  with
+  2  e as (select * from employee where dno =10),
+  3  d as (select * from department)
+  4  select eno, ename, e.dno, loc
+  5  from e, d
+  6* where e.dno = d.dno
+
+       ENO ENAME                       DNO LOC                                                                          
+---------- -------------------- ---------- --------------------------                                                   
+      7782 CLARK                        10 NEW YORK                                                                     
+      7839 KING                         10 NEW YORK                                                                     
+      7934 MILLER                       10 NEW YORK                                                                     
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  with
+  2  e as (select * from employee where dno =10),
+  3  d as (select * from department)
+  4  select eno, ename, e.dno, loc
+  5  from e, d
+  6* where e.dno = d.dno
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, grade, e.dno, dname
+  2   from employee e, department d, salgrade s
+  3   where e.dno = d.dno
+  4*  and salary between lasal and hisal
+SQL> r
+  1   select eno, ename, job, salary, grade, e.dno, dname
+  2   from employee e, department d, salgrade s
+  3   where e.dno = d.dno
+  4*  and salary between lasal and hisal
+ and salary between lasal and hisal
+                    *
+ERROR at line 4:
+ORA-00904: "LASAL": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, grade, e.dno, dname
+  2   from employee e, department d, salgrade s
+  3   where e.dno = d.dno
+  4*  and salary between losal and hisal
+SQL> r
+  1   select eno, ename, job, salary, grade, e.dno, dname
+  2   from employee e, department d, salgrade s
+  3   where e.dno = d.dno
+  4*  and salary between losal and hisal
+
+       ENO ENAME                JOB                    SALARY      GRADE        DNO DNAME                               
+---------- -------------------- ------------------ ---------- ---------- ---------- ----------------------------        
+      7369 SMITH                CLERK                     800          1         20 RESEARCH                            
+      7499 ALLEN                SALESMAN                 1600          3         30 SALES                               
+      7521 WARD                 SALESMAN                 1250          2         30 SALES                               
+      7566 JONES                MANAGER                  2975          4         20 RESEARCH                            
+      7654 MARTIN               SALESMAN                 1250          2         30 SALES                               
+      7698 BLAKE                MANAGER                  2850          4         30 SALES                               
+      7782 CLARK                MANAGER                  2450          4         10 ACCOUNTING                          
+      7788 SCOTT                ANALYST                  3000          4         20 RESEARCH                            
+      7839 KING                 PRESIDENT                5000          5         10 ACCOUNTING                          
+      7844 TURNER               SALESMAN                 1500          3         30 SALES                               
+      7876 ADAMS                CLERK                    1100          1         20 RESEARCH                            
+      7900 JAMES                CLERK                     950          1         30 SALES                               
+      7902 FORD                 ANALYST                  3000          4         20 RESEARCH                            
+      7934 MILLER               CLERK                    1300          2         10 ACCOUNTING                          
+
+14 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, grade, e.dno, dname
+  2   from employee e, department d, salgrade s
+  3   where e.dno = d.dno
+  4*  and salary between losal and hisal
+SQL> ed
+Wrote file afiedt.buf
+
+  1    select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between lasal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+SQL> r
+  1    select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between lasal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+ (select dname from department d where e.dno = d.dno) DNAME
+  *
+ERROR at line 4:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1    select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+SQL> r
+  1    select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+ (select dname from department d where e.dno = d.dno) DNAME
+  *
+ERROR at line 4:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+SQL> r
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+ (select dname from department d where e.dno = d.dno) DNAME
+  *
+ERROR at line 4:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME,
+  5*  from employee e
+SQL> r
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno
+  4   (select dname from department d where e.dno = d.dno) DNAME,
+  5*  from employee e
+ (select dname from department d where e.dno = d.dno) DNAME,
+  *
+ERROR at line 4:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno,
+  4   (select dname from department d where e.dno = d.dno) DNAME,
+  5*  from employee e
+SQL> r
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno,
+  4   (select dname from department d where e.dno = d.dno) DNAME,
+  5*  from employee e
+ from employee e
+ *
+ERROR at line 5:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno,
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+SQL> r
+  1   select eno, ename, job, salary, 
+  2   (select grade from salgrade where e.salary between losal and hisal) GRADE,
+  3   dno,
+  4   (select dname from department d where e.dno = d.dno) DNAME
+  5*  from employee e
+
+       ENO ENAME                JOB                    SALARY      GRADE        DNO DNAME                               
+---------- -------------------- ------------------ ---------- ---------- ---------- ----------------------------        
+      7369 SMITH                CLERK                     800          1         20 RESEARCH                            
+      7499 ALLEN                SALESMAN                 1600          3         30 SALES                               
+      7521 WARD                 SALESMAN                 1250          2         30 SALES                               
+      7566 JONES                MANAGER                  2975          4         20 RESEARCH                            
+      7654 MARTIN               SALESMAN                 1250          2         30 SALES                               
+      7698 BLAKE                MANAGER                  2850          4         30 SALES                               
+      7782 CLARK                MANAGER                  2450          4         10 ACCOUNTING                          
+      7788 SCOTT                ANALYST                  3000          4         20 RESEARCH                            
+      7839 KING                 PRESIDENT                5000          5         10 ACCOUNTING                          
+      7844 TURNER               SALESMAN                 1500          3         30 SALES                               
+      7876 ADAMS                CLERK                    1100          1         20 RESEARCH                            
+      7900 JAMES                CLERK                     950          1         30 SALES                               
+      7902 FORD                 ANALYST                  3000          4         20 RESEARCH                            
+      7934 MILLER               CLERK                    1300          2         10 ACCOUNTING                          
+
+14 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select salary, e.dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary (select min(salary) from employee group by dno)
+SQL> r
+  1   select salary, e.dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary (select min(salary) from employee group by dno)
+ and salary (select min(salary) from employee group by dno)
+             *
+ERROR at line 3:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select salary, e.dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary in (select min(salary) from employee group by dno)
+SQL> r
+  1   select salary, e.dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary in (select min(salary) from employee group by dno)
+ select salary, e.dno from employee
+                *
+ERROR at line 1:
+ORA-00904: "E"."DNO": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select salary, dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary in (select min(salary) from employee group by dno)
+SQL> r
+  1   select salary, dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary in (select min(salary) from employee group by dno)
+
+    SALARY        DNO                                                                                                   
+---------- ----------                                                                                                   
+       950         30                                                                                                   
+       800         20                                                                                                   
+      1300         10                                                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select salary, dno from employee
+  2   where dno in (select dno from employee group by dno) 
+  3*  and salary in (select min(salary) from employee group by dno)
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select salary, dno from employee
+  2*  where (dno, salary) in (select dno, min(salary) from employee group by dno) 
+SQL> r
+  1   select salary, dno from employee
+  2*  where (dno, salary) in (select dno, min(salary) from employee group by dno) 
+
+    SALARY        DNO                                                                                                   
+---------- ----------                                                                                                   
+       950         30                                                                                                   
+       800         20                                                                                                   
+      1300         10                                                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select * from employee e1
+  2   where salary = (select min(salary) from employee e2 where e1.dno = e2.dno)
+  3*  order by dno, salary asc
+SQL> r
+  1   select * from employee e1
+  2   where salary = (select min(salary) from employee e2 where e1.dno = e2.dno)
+  3*  order by dno, salary asc
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select dno, salary from employee e1
+  2   where salary = (select min(salary) from employee e2 where e1.dno = e2.dno)
+  3*  order by dno, salary asc
+SQL> r
+  1   select dno, salary from employee e1
+  2   where salary = (select min(salary) from employee e2 where e1.dno = e2.dno)
+  3*  order by dno, salary asc
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        10       1300                                                                                                   
+        20        800                                                                                                   
+        30        950                                                                                                   
+
+SQL> drop table emp;
+
+Table dropped.
+
+SQL> desc emp;
+ERROR:
+ORA-04043: object emp does not exist 
+
+
+SQL> desc emp;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ ENO                                                                        NUMBER(4)
+ ENAME                                                                      VARCHAR2(10)
+ JOB                                                                        VARCHAR2(20)
+ SALARY                                                                     NUMBER(7,2)
+
+SQL> select * from emp;
+
+no rows selected
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+      7499 ALLEN                SALESMAN                                       1600                                     
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+      7499 ALLEN                SALESMAN                                       1600                                     
+      7521 JONES                MANAGER                                                                                 
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+      7499 ALLEN                SALESMAN                                       1600                                     
+      7521 JONES                MANAGER                                                                                 
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+      7499 ALLEN                SALESMAN                                       1600                                     
+      7521 JONES                MANAGER                                                                                 
+      7654 MARTIN               SALESMAN                                                                                
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+      7499 ALLEN                SALESMAN                                       1600                                     
+      7521 JONES                MANAGER                                                                                 
+      7654 MARTIN               SALESMAN                                                                                
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                                          SALARY                                     
+---------- -------------------- ---------------------------------------- ----------                                     
+      7369 SMITH                CLERK                                           800                                     
+      7499 ALLEN                SALESMAN                                       1600                                     
+      7521 JONES                MANAGER                                                                                 
+      7654 MARTIN               SALESMAN                                                                                
+      7698 BLAKE                MANAGER                                        2580                                     
+
+SQL> select * from department;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATIONS                   BOSTON                                                                          
+
+SQL> select * from department;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATIONS                   BOSTON                                                                          
+
+SQL> select * from dept;
+
+no rows selected
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+        20 RESEARCH             DALLAS                                                                                  
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+        20 RESEARCH             DALLAS                                                                                  
+        20 SALES                CHICAGO                                                                                 
+        40 OPERATION            BOSTON                                                                                  
+        30 SALES                CHICAGO                                                                                 
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+        20 RESEARCH             DALLAS                                                                                  
+        30 SALES                CHICAGO                                                                                 
+        40 OPERATION            BOSTON                                                                                  
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+        20 RESEARCH             DALLAS                                                                                  
+        30 SALES                CHICAGO                                                                                 
+        40 OPERATION            BOSTON                                                                                  
+        50 MAKETING             LOSANGELES                                                                              
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+        20 RESEARCH             DALLAS                                                                                  
+        30 SALES                CHICAGO                                                                                 
+        40 OPERATION            BOSTON                                                                                  
+        50 MAKETING             LOSANGELES                                                                              
+
+SQL> select * from dept;
+
+       DNO DNAME                LOC                                                                                     
+---------- -------------------- --------------------                                                                    
+        10 ACCOUNT              NEWYORK                                                                                 
+        20 RESEARCH             DALLAS                                                                                  
+        30 SALES                CHICAGO                                                                                 
+        40 OPERATION            BOSTON                                                                                  
+        50 MAKETING             LOSANGELES                                                                              
+
+SQL> select * from emp where eno = 7788;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+
+SQL> select * from emp where eno = 7788;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3500                    20                 
+
+SQL> select * from emp where eno = 7788;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                MANAGER                  7566 87/07/13       3500                    40                 
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATIONS                   BOSTON                                                                          
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        30 SALES                        CHICAGO                                                                         
+        40 OPERATIONS                   BOSTON                                                                          
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 PROGRAMMING                  CHICAGO                                                                         
+        20 PROGRAMMING                  SEOUL                                                                           
+        30 SALES                        CHICAGO                                                                         
+        40 SALES                        CHICAGO                                                                         
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 PROGRAMMING                  SEOUL                                                                           
+        20 PROGRAMMING                  SEOUL                                                                           
+        30 SALES                        SEOUL                                                                           
+        40 SALES                        SEOUL                                                                           
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+
+13 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+
+13 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+
+11 rows selected.
+
+SQL> select * from emp;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+
+11 rows selected.
+
+SQL> select * from emp;
+
+no rows selected
+
+SQL> select * from dept;
+
+       DNO DNAME                        LOC                                                                             
+---------- ---------------------------- --------------------------                                                      
+        10 ACCOUNTING                   NEW YORK                                                                        
+        20 RESEARCH                     DALLAS                                                                          
+        40 OPERATIONS                   BOSTON                                                                          
+
+SQL> spool off

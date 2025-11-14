@@ -1,0 +1,908 @@
+SQL> select * from employee where ename like '%K%';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+
+SQL> select job ¾÷¹«, sum(salary) ÃÑ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4  having sum(salary) >= 2000
+  5  order by sum(salary) desc;
+
+¾÷¹«                   ÃÑ¿¬ºÀ                                                                                           
+------------------ ----------                                                                                           
+MANAGER                  8275                                                                                           
+ANALYST                  6000                                                                                           
+SALESMAN                 5600                                                                                           
+PRESIDENT                5000                                                                                           
+CLERK                    4150                                                                                           
+
+SQL> select * sysdate from dual;
+select * sysdate from dual
+         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select sysdate from dual;
+
+SYSDATE                                                                                                                 
+--------                                                                                                                
+25/09/04                                                                                                                
+
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> set heading off
+SQL> select * from employee;
+
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> set heading on
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4  having avg(salary) >= 2000
+  5  order by avg(salary) desc;
+
+¾÷¹«                 Æò±Õ¿¬ºÀ                                                                                           
+------------------ ----------                                                                                           
+PRESIDENT                5000                                                                                           
+ANALYST                  3000                                                                                           
+MANAGER            2758.33333                                                                                           
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4* order by avg(salary) desc
+SQL> r
+  1  select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4* order by avg(salary) desc
+
+¾÷¹«                 Æò±Õ¿¬ºÀ                                                                                           
+------------------ ----------                                                                                           
+PRESIDENT                5000                                                                                           
+ANALYST                  3000                                                                                           
+MANAGER            2758.33333                                                                                           
+SALESMAN                 1400                                                                                           
+CLERK                  1037.5                                                                                           
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4* order by 2 desc
+SQL> r
+  1  select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4* order by 2 desc
+
+¾÷¹«                 Æò±Õ¿¬ºÀ                                                                                           
+------------------ ----------                                                                                           
+PRESIDENT                5000                                                                                           
+ANALYST                  3000                                                                                           
+MANAGER            2758.33333                                                                                           
+SALESMAN                 1400                                                                                           
+CLERK                  1037.5                                                                                           
+
+SQL> e
+SP2-0042: unknown command "e" - rest of line ignored.
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4* order by Æò±Õ¿¬ºÀ desc
+SQL> r
+  1  select job ¾÷¹«, avg(salary) Æò±Õ¿¬ºÀ
+  2  from employee
+  3  group by job
+  4* order by Æò±Õ¿¬ºÀ desc
+
+¾÷¹«                 Æò±Õ¿¬ºÀ                                                                                           
+------------------ ----------                                                                                           
+PRESIDENT                5000                                                                                           
+ANALYST                  3000                                                                                           
+MANAGER            2758.33333                                                                                           
+SALESMAN                 1400                                                                                           
+CLERK                  1037.5                                                                                           
+
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> column ename format a10;
+SQL> select * from employee;
+
+       ENO ENAME      JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                           
+---------- ---------- ------------------ ---------- -------- ---------- ---------- ----------                           
+      7369 SMITH      CLERK                    7902 80/12/17        800                    20                           
+      7499 ALLEN      SALESMAN                 7698 81/02/20       1600        300         30                           
+      7521 WARD       SALESMAN                 7698 81/02/22       1250        500         30                           
+      7566 JONES      MANAGER                  7839 81/04/02       2975                    20                           
+      7654 MARTIN     SALESMAN                 7698 81/09/28       1250       1400         30                           
+      7698 BLAKE      MANAGER                  7839 81/05/01       2850                    30                           
+      7782 CLARK      MANAGER                  7839 81/06/09       2450                    10                           
+      7788 SCOTT      ANALYST                  7566 87/07/13       3000                    20                           
+      7839 KING       PRESIDENT                     81/11/17       5000                    10                           
+      7844 TURNER     SALESMAN                 7698 81/09/08       1500          0         30                           
+      7876 ADAMS      CLERK                    7788 87/07/13       1100                    20                           
+      7900 JAMES      CLERK                    7698 81/12/03        950                    30                           
+      7902 FORD       ANALYST                  7566 81/12/03       3000                    20                           
+      7934 MILLER     CLERK                    7782 82/01/23       1300                    10                           
+
+14 rows selected.
+
+SQL> column job format a12;
+SQL> select * from employee;
+
+       ENO ENAME      JOB             MANAGER HIREDATE     SALARY COMMISSION        DNO                                 
+---------- ---------- ------------ ---------- -------- ---------- ---------- ----------                                 
+      7369 SMITH      CLERK              7902 80/12/17        800                    20                                 
+      7499 ALLEN      SALESMAN           7698 81/02/20       1600        300         30                                 
+      7521 WARD       SALESMAN           7698 81/02/22       1250        500         30                                 
+      7566 JONES      MANAGER            7839 81/04/02       2975                    20                                 
+      7654 MARTIN     SALESMAN           7698 81/09/28       1250       1400         30                                 
+      7698 BLAKE      MANAGER            7839 81/05/01       2850                    30                                 
+      7782 CLARK      MANAGER            7839 81/06/09       2450                    10                                 
+      7788 SCOTT      ANALYST            7566 87/07/13       3000                    20                                 
+      7839 KING       PRESIDENT               81/11/17       5000                    10                                 
+      7844 TURNER     SALESMAN           7698 81/09/08       1500          0         30                                 
+      7876 ADAMS      CLERK              7788 87/07/13       1100                    20                                 
+      7900 JAMES      CLERK              7698 81/12/03        950                    30                                 
+      7902 FORD       ANALYST            7566 81/12/03       3000                    20                                 
+      7934 MILLER     CLERK              7782 82/01/23       1300                    10                                 
+
+14 rows selected.
+
+SQL> column dno format 99999;
+SQL> select * from employee;
+
+       ENO ENAME      JOB             MANAGER HIREDATE     SALARY COMMISSION    DNO                                     
+---------- ---------- ------------ ---------- -------- ---------- ---------- ------                                     
+      7369 SMITH      CLERK              7902 80/12/17        800                20                                     
+      7499 ALLEN      SALESMAN           7698 81/02/20       1600        300     30                                     
+      7521 WARD       SALESMAN           7698 81/02/22       1250        500     30                                     
+      7566 JONES      MANAGER            7839 81/04/02       2975                20                                     
+      7654 MARTIN     SALESMAN           7698 81/09/28       1250       1400     30                                     
+      7698 BLAKE      MANAGER            7839 81/05/01       2850                30                                     
+      7782 CLARK      MANAGER            7839 81/06/09       2450                10                                     
+      7788 SCOTT      ANALYST            7566 87/07/13       3000                20                                     
+      7839 KING       PRESIDENT               81/11/17       5000                10                                     
+      7844 TURNER     SALESMAN           7698 81/09/08       1500          0     30                                     
+      7876 ADAMS      CLERK              7788 87/07/13       1100                20                                     
+      7900 JAMES      CLERK              7698 81/12/03        950                30                                     
+      7902 FORD       ANALYST            7566 81/12/03       3000                20                                     
+      7934 MILLER     CLERK              7782 82/01/23       1300                10                                     
+
+14 rows selected.
+
+SQL> column salary format $#, ###,###.##;
+SP2-0246: Illegal FORMAT string "$#,"
+SQL> column salary format $#, ###,###,##;
+SP2-0246: Illegal FORMAT string "$#,"
+SQL> column salary format $#,###,###.##;
+SP2-0246: Illegal FORMAT string "$#,###,###.##"
+SQL> column salary format $9,999,999.99;
+SQL> select * from employee;
+
+       ENO ENAME      JOB             MANAGER HIREDATE         SALARY COMMISSION    DNO                                 
+---------- ---------- ------------ ---------- -------- -------------- ---------- ------                                 
+      7369 SMITH      CLERK              7902 80/12/17        $800.00                20                                 
+      7499 ALLEN      SALESMAN           7698 81/02/20      $1,600.00        300     30                                 
+      7521 WARD       SALESMAN           7698 81/02/22      $1,250.00        500     30                                 
+      7566 JONES      MANAGER            7839 81/04/02      $2,975.00                20                                 
+      7654 MARTIN     SALESMAN           7698 81/09/28      $1,250.00       1400     30                                 
+      7698 BLAKE      MANAGER            7839 81/05/01      $2,850.00                30                                 
+      7782 CLARK      MANAGER            7839 81/06/09      $2,450.00                10                                 
+      7788 SCOTT      ANALYST            7566 87/07/13      $3,000.00                20                                 
+      7839 KING       PRESIDENT               81/11/17      $5,000.00                10                                 
+      7844 TURNER     SALESMAN           7698 81/09/08      $1,500.00          0     30                                 
+      7876 ADAMS      CLERK              7788 87/07/13      $1,100.00                20                                 
+      7900 JAMES      CLERK              7698 81/12/03        $950.00                30                                 
+      7902 FORD       ANALYST            7566 81/12/03      $3,000.00                20                                 
+      7934 MILLER     CLERK              7782 82/01/23      $1,300.00                10                                 
+
+14 rows selected.
+
+SQL> coulmn commission format 0,000,000.00;
+SP2-0734: unknown command beginning "coulmn com..." - rest of line ignored.
+SQL> coulmn commission format L0,000,000.00;
+SP2-0734: unknown command beginning "coulmn com..." - rest of line ignored.
+SQL> coulmn commission format L0,000,000.00
+SP2-0734: unknown command beginning "coulmn com..." - rest of line ignored.
+SQL> column commission format L0,000,000.00
+SQL> select * from employee;
+
+       ENO ENAME      JOB             MANAGER HIREDATE         SALARY              COMMISSION    DNO                    
+---------- ---------- ------------ ---------- -------- -------------- ----------------------- ------                    
+      7369 SMITH      CLERK              7902 80/12/17        $800.00                             20                    
+      7499 ALLEN      SALESMAN           7698 81/02/20      $1,600.00          £Ü0,000,300.00     30                    
+      7521 WARD       SALESMAN           7698 81/02/22      $1,250.00          £Ü0,000,500.00     30                    
+      7566 JONES      MANAGER            7839 81/04/02      $2,975.00                             20                    
+      7654 MARTIN     SALESMAN           7698 81/09/28      $1,250.00          £Ü0,001,400.00     30                    
+      7698 BLAKE      MANAGER            7839 81/05/01      $2,850.00                             30                    
+      7782 CLARK      MANAGER            7839 81/06/09      $2,450.00                             10                    
+      7788 SCOTT      ANALYST            7566 87/07/13      $3,000.00                             20                    
+      7839 KING       PRESIDENT               81/11/17      $5,000.00                             10                    
+      7844 TURNER     SALESMAN           7698 81/09/08      $1,500.00          £Ü0,000,000.00     30                    
+      7876 ADAMS      CLERK              7788 87/07/13      $1,100.00                             20                    
+      7900 JAMES      CLERK              7698 81/12/03        $950.00                             30                    
+      7902 FORD       ANALYST            7566 81/12/03      $3,000.00                             20                    
+      7934 MILLER     CLERK              7782 82/01/23      $1,300.00                             10                    
+
+14 rows selected.
+
+SQL> column ename clear
+SQL> select * from employee;
+
+       ENO ENAME                JOB             MANAGER HIREDATE         SALARY              COMMISSION    DNO          
+---------- -------------------- ------------ ---------- -------- -------------- ----------------------- ------          
+      7369 SMITH                CLERK              7902 80/12/17        $800.00                             20          
+      7499 ALLEN                SALESMAN           7698 81/02/20      $1,600.00          £Ü0,000,300.00     30          
+      7521 WARD                 SALESMAN           7698 81/02/22      $1,250.00          £Ü0,000,500.00     30          
+      7566 JONES                MANAGER            7839 81/04/02      $2,975.00                             20          
+      7654 MARTIN               SALESMAN           7698 81/09/28      $1,250.00          £Ü0,001,400.00     30          
+      7698 BLAKE                MANAGER            7839 81/05/01      $2,850.00                             30          
+      7782 CLARK                MANAGER            7839 81/06/09      $2,450.00                             10          
+      7788 SCOTT                ANALYST            7566 87/07/13      $3,000.00                             20          
+      7839 KING                 PRESIDENT               81/11/17      $5,000.00                             10          
+      7844 TURNER               SALESMAN           7698 81/09/08      $1,500.00          £Ü0,000,000.00     30          
+      7876 ADAMS                CLERK              7788 87/07/13      $1,100.00                             20          
+      7900 JAMES                CLERK              7698 81/12/03        $950.00                             30          
+      7902 FORD                 ANALYST            7566 81/12/03      $3,000.00                             20          
+      7934 MILLER               CLERK              7782 82/01/23      $1,300.00                             10          
+
+14 rows selected.
+
+SQL> column job clear
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE         SALARY              COMMISSION    DNO    
+---------- -------------------- ------------------ ---------- -------- -------------- ----------------------- ------    
+      7369 SMITH                CLERK                    7902 80/12/17        $800.00                             20    
+      7499 ALLEN                SALESMAN                 7698 81/02/20      $1,600.00          £Ü0,000,300.00     30    
+      7521 WARD                 SALESMAN                 7698 81/02/22      $1,250.00          £Ü0,000,500.00     30    
+      7566 JONES                MANAGER                  7839 81/04/02      $2,975.00                             20    
+      7654 MARTIN               SALESMAN                 7698 81/09/28      $1,250.00          £Ü0,001,400.00     30    
+      7698 BLAKE                MANAGER                  7839 81/05/01      $2,850.00                             30    
+      7782 CLARK                MANAGER                  7839 81/06/09      $2,450.00                             10    
+      7788 SCOTT                ANALYST                  7566 87/07/13      $3,000.00                             20    
+      7839 KING                 PRESIDENT                     81/11/17      $5,000.00                             10    
+      7844 TURNER               SALESMAN                 7698 81/09/08      $1,500.00          £Ü0,000,000.00     30    
+      7876 ADAMS                CLERK                    7788 87/07/13      $1,100.00                             20    
+      7900 JAMES                CLERK                    7698 81/12/03        $950.00                             30    
+      7902 FORD                 ANALYST                  7566 81/12/03      $3,000.00                             20    
+      7934 MILLER               CLERK                    7782 82/01/23      $1,300.00                             10    
+
+14 rows selected.
+
+SQL> column salary clear
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY              COMMISSION    DNO        
+---------- -------------------- ------------------ ---------- -------- ---------- ----------------------- ------        
+      7369 SMITH                CLERK                    7902 80/12/17        800                             20        
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600          £Ü0,000,300.00     30        
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250          £Ü0,000,500.00     30        
+      7566 JONES                MANAGER                  7839 81/04/02       2975                             20        
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250          £Ü0,001,400.00     30        
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                             30        
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                             10        
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                             20        
+      7839 KING                 PRESIDENT                     81/11/17       5000                             10        
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          £Ü0,000,000.00     30        
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                             20        
+      7900 JAMES                CLERK                    7698 81/12/03        950                             30        
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                             20        
+      7934 MILLER               CLERK                    7782 82/01/23       1300                             10        
+
+14 rows selected.
+
+SQL> column commission clear
+SQL> column dno clear
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> select ename, upper(ename), lower(ename), initcap(ename) from employee;
+
+ENAME                UPPER(ENAME)         LOWER(ENAME)         INITCAP(ENAME)                                           
+-------------------- -------------------- -------------------- --------------------                                     
+SMITH                SMITH                smith                Smith                                                    
+ALLEN                ALLEN                allen                Allen                                                    
+WARD                 WARD                 ward                 Ward                                                     
+JONES                JONES                jones                Jones                                                    
+MARTIN               MARTIN               martin               Martin                                                   
+BLAKE                BLAKE                blake                Blake                                                    
+CLARK                CLARK                clark                Clark                                                    
+SCOTT                SCOTT                scott                Scott                                                    
+KING                 KING                 king                 King                                                     
+TURNER               TURNER               turner               Turner                                                   
+ADAMS                ADAMS                adams                Adams                                                    
+JAMES                JAMES                james                James                                                    
+FORD                 FORD                 ford                 Ford                                                     
+MILLER               MILLER               miller               Miller                                                   
+
+14 rows selected.
+
+SQL> select ename, length(ename), lengthb(ename) from employee;
+
+ENAME                LENGTH(ENAME) LENGTHB(ENAME)                                                                       
+-------------------- ------------- --------------                                                                       
+SMITH                            5              5                                                                       
+ALLEN                            5              5                                                                       
+WARD                             4              4                                                                       
+JONES                            5              5                                                                       
+MARTIN                           6              6                                                                       
+BLAKE                            5              5                                                                       
+CLARK                            5              5                                                                       
+SCOTT                            5              5                                                                       
+KING                             4              4                                                                       
+TURNER                           6              6                                                                       
+ADAMS                            5              5                                                                       
+JAMES                            5              5                                                                       
+FORD                             4              4                                                                       
+MILLER                           6              6                                                                       
+
+14 rows selected.
+
+SQL> select length('¿À¶óÅ¬ ¸Å´Ï¾Æ'), lengthb('¿À¶óÅ¬ ¸Å´Ï¾Æ') from dual;
+
+LENGTH('¿À¶óÅ¬¸Å´Ï¾Æ') LENGTHB('¿À¶óÅ¬¸Å´Ï¾Æ')                                                                          
+---------------------- -----------------------                                                                          
+                     7                      19                                                                          
+
+SQL> 
+SQL> select concat('Oracle', 'Java') from dual;
+
+CONCAT('ORACLE','JAV                                                                                                    
+--------------------                                                                                                    
+OracleJava                                                                                                              
+
+SQL> select concat(eno, ename) from employee;
+
+CONCAT(ENO,ENAME)                                                                                                       
+----------------------------------------------------------------------------------------------------                    
+7369SMITH                                                                                                               
+7499ALLEN                                                                                                               
+7521WARD                                                                                                                
+7566JONES                                                                                                               
+7654MARTIN                                                                                                              
+7698BLAKE                                                                                                               
+7782CLARK                                                                                                               
+7788SCOTT                                                                                                               
+7839KING                                                                                                                
+7844TURNER                                                                                                              
+7876ADAMS                                                                                                               
+7900JAMES                                                                                                               
+7902FORD                                                                                                                
+7934MILLER                                                                                                              
+
+14 rows selected.
+
+SQL> select * from employee where ename like '%A%';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+
+7 rows selected.
+
+SQL> select * from employee where ename like 'A%';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> select * from employee where ename(ename,%_%, 'A');
+select * from employee where ename(ename,%_%, 'A')
+                                         *
+ERROR at line 1:
+ORA-00911: invalid character 
+
+
+SQL> select * from employee where ename(ename,1,'A');
+select * from employee where ename(ename,1,'A')
+                                              *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where ename = ('A', 1, 1);
+select * from employee where ename = ('A', 1, 1)
+                                   *
+ERROR at line 1:
+ORA-01797: this operator must be followed by ANY or ALL 
+
+
+SQL> select * from employee where ename('A', 1, 1);
+select * from employee where ename('A', 1, 1)
+                                            *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where ename('A%',1,1);
+select * from employee where ename('A%',1,1)
+                                           *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where ename('%A%',1,1);
+select * from employee where ename('%A%',1,1)
+                                            *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where ename substr('%A%',1,1);
+select * from employee where ename substr('%A%',1,1)
+                                   *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where ename substr('A',1,1);
+select * from employee where ename substr('A',1,1)
+                                   *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select substr where ('A',1,1) from emlpoyee;
+select substr where ('A',1,1) from emlpoyee
+              *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select substr ('A',1,1) where from emlpoyee;
+select substr ('A',1,1) where from emlpoyee
+                        *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select where substr ('A',1,1)from emlpoyee;
+select where substr ('A',1,1)from emlpoyee
+       *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> select ename substr('A',1,1);
+select ename substr('A',1,1)
+                   *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select ename substr('A',1,1) from employee;
+select ename substr('A',1,1) from employee
+                   *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select ename substr('A',2,1) from employee;
+select ename substr('A',2,1) from employee
+                   *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select ename substr('A', 2, 1) from employee;
+select ename substr('A', 2, 1) from employee
+                   *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select ename where substr('A', 2, 1) from employee;
+select ename where substr('A', 2, 1) from employee
+             *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select ename substr('A', 2, 1) from employee;
+select ename substr('A', 2, 1) from employee
+                   *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select ename substr(ename, 1, 1) from employee;
+select ename substr(ename, 1, 1) from employee
+                   *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select * from where substr('A, 1, 1)
+  2  
+SQL> 
+SQL> select * from where employee ename substr('A', 1, 1);
+select * from where employee ename substr('A', 1, 1)
+              *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> select * from employee where ename substr('A', 1, 1);
+select * from employee where ename substr('A', 1, 1)
+                                   *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where substr('A', ename, 1);
+select * from employee where substr('A', ename, 1)
+                                                 *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where substr(ename, 1, 1);
+select * from employee where substr(ename, 1, 1)
+                                               *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from employee where ename substr('A', 1, 1);
+select * from employee where ename substr('A', 1, 1)
+                                   *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1* select * from employee where substr(ename, 1, 1) = 'A'
+SQL> r
+  1* select * from employee where substr(ename, 1, 1) = 'A'
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1* select * from employee where substr(ename, 1, 1) = 'A'
+SQL> r
+  1* select * from employee where substr(ename, 1, 1) = 'A'
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> select * from employee where substr(ename, 1, 1) = 'S'
+  2  
+SQL> select * from employee where substr(ename, 1, 1) = 'S';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+
+SQL> select * from employee where substr(ename, 5, 1) = 'S';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+
+SQL> select * from employee where substr(ename, 3, 1) = 'S';
+
+no rows selected
+
+SQL> select * from employee where substr(ename, 3, 1) = 'A';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> - select * from employee where substr(ename, length(ename), -1) = 'S';
+SP2-0734: unknown command beginning "- select *..." - rest of line ignored.
+SQL> - select * from employee where substr(ename, length(ename)-1, 1) = 'S';
+SP2-0734: unknown command beginning "- select *..." - rest of line ignored.
+SQL> select * from employee where substr(ename,-1, 1) = 'S';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+
+SQL> select * from employee where substr(hiredate, 1, 2) = '81';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+
+10 rows selected.
+
+SQL> select * from employee where substr(hiredate, 1, 1) = '81';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, 1, 2) = '81';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+
+10 rows selected.
+
+SQL> select * from employee where substr(hiredate, 4, 1) = '07';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, 4, 2) = '07';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> select * from employee where substr(hiredate, 3, 2) = '07';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, 4, 2) = '07';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> select * from employee where substr(hiredate, -2, 2) = '17';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+
+SQL> select * from employee where substr(hiredate, 7, 2) = '17';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+
+SQL> select * from employee where hiredate between (__/__/'17);
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> select * from employee where substr(hiredate, -5, 2) = '07';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> select * from employee where substr(hiredate, 4, 2) = '07';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+
+SQL> select * from employee where substr(hiredate, -7, 2) = '81';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, -6, 2) = '81';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, -8, 2) = '81';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+
+10 rows selected.
+
+SQL> select * from employee where substr(hiredate, length(hiredate), 2) = '17';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, length(hiredate), 1) = '17';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, length(hiredate)+1, 1) = '17';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, length(hiredate)+2, 1) = '17';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, length(hiredate)2, 1) = '17';
+select * from employee where substr(hiredate, length(hiredate)2, 1) = '17'
+                                                              *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> select * from employee where substr(hiredate, 7, 1) = '17';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, 7, 2) = '17';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+
+SQL> select * from employee where substr(hiredate, 7, 1) = '7';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, 7, 2) = '17';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+
+SQL> select * from employee where substr(hiredate, length(hiredate)-1, 1) = '17';
+
+no rows selected
+
+SQL> select * from employee where substr(hiredate, length(hiredate)-1, 2) = '17';
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+
+SQL> spool off

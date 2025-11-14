@@ -1,0 +1,604 @@
+< 그룹을 할 때 함께 사용하는 함수 >
+ - group by와 함께 사용하는 함수
+ 1. 집계(그룹) 함수
+ - count(), sum(), avg(), max(), min(), stdev(), var()
+
+ 2. 그룹별 총계를 확인하는 함수
+ - group by절 안에서 사용
+
+ 2-1. rollup() : 그룹에 대한 소계와 총계를 출력하는 함수, 데이터도 출력
+ - rollup(A, B) : A와 B에 대한 소계, 총계,
+ - rollup(A, B, C) : A와 B에 대한 소계, 총계,
+
+ ※문제1) 부서별로 그룹하여 업무별로 사원수, 총연봉, 평균연봉, 최고연봉, 최저연봉을 출력하시오.
+ - 부서번호를 오름차순, 부서번호가 같을 때는 업무를 오름차순으로 정렬하시오.
+ - 알리아스를 사용하시오.
+ - rollup() 함수를 사용하여 소계와 총계를 출력하시오. 
+ 
+ select dno 부서, job 업무, count(*) 사원수, sum(salary) 총연봉, avg(salary) 평균연봉, max(salary) 최고연봉, min(salary) 최저연봉
+ from employee
+ group by rollup(dno, job)
+ order by dno, job
+
+ 2-2. cube() : A에 대한 소계, B에 대한 소계, A와 B에 대한 소계, 총계
+ - cube(A, B) : A의 소계, B의 소계 , 총계
+ - cube(A, B, C) : A의 소계, B의 소계, C의 소계, A와B의 소계, A와C의 소계, B와C의 소계, 총계
+
+ ※문제2) 부서별로 그룹하여 업무별로 사원수, 총연봉, 평균연봉, 최고연봉, 최저연봉을 출력하시오.
+ - 부서번호를 오름차순, 부서번호가 같을 때는 업무를 오름차순으로 정렬하시오.
+ - 알리아스를 사용하시오.
+ - cube() 함수를 사용하여 모든 소계와 총계를 출력하시오. 
+
+ select dno 부서, job 업무, count(*) 사원수, sum(salary) 총연봉, avg(salary) 평균연봉, max(salary) 최고연봉, min(salary) 최저연봉
+ from employee
+ group by cube(dno, job)
+ order by dno, job
+
+ 2-3. grouping sets() : 그룹에 대한 소계를 출력하는 함수, 기본적으로 총계를 출력하지 않음, 데이터는 출력하지 않음.
+ - 함수 맨끝에 ()를 적어주면, 총계를 출력함
+ - grouping sets(A, B) : A의 소계, B의 소계
+ - grouping sets(A, B, C) : A의 소계, B의 소계, C의 소계
+ - grouping sets(A, B, ()) : A의 소계, B의 소계, 총계
+
+ ※문제3) 부서별로 그룹하여 업무별로 사원수, 총연봉, 평균연봉, 최고연봉, 최저연봉을 출력하시오.
+ - 부서번호를 오름차순, 부서번호가 같을 때는 업무를 오름차순으로 정렬하시오.
+ - 알리아스를 사용하시오.
+ - grouping sets() 함수를 사용하여 각각의 소계를 출력하시오. 
+
+ select dno 부서, job 업무, count(*) 사원수, sum(salary) 총연봉, avg(salary) 평균연봉, max(salary) 최고연봉, min(salary) 최저연봉
+ from employee
+ group by grouping sets(dno, job)
+ order by dno, job
+
+ ※문제4) 부서별로 그룹하여 업무별로 사원수, 총연봉, 평균연봉, 최고연봉, 최저연봉을 출력하시오.
+ - 부서번호를 오름차순, 부서번호가 같을 때는 업무를 오름차순으로 정렬하시오.
+ - 알리아스를 사용하시오.
+ - grouping sets() 함수를 사용하여 각각의 소계와 총계를 출력하시오. 
+
+ select dno 부서, job 업무, count(*) 사원수, sum(salary) 총연봉, avg(salary) 평균연봉, max(salary) 최고연봉, min(salary) 최저연봉
+ from employee
+ group by grouping sets(dno, job, ())
+ order by dno, job
+
+ < 순위 함수 >
+ - 사용방법 : 순위함수 뒤에 over절을 사용하여 정렬 기준과 정렬 필드와 방법을 정해주어야 함.
+ 1. rank()
+ - 동일한 값에 대해서 동일한 순위를 부여함.
+ - 공동 순위가 있을 때 다음 등수는 공동순위의 개수만큼을 건너뛴 순위를 부여함.
+ - ex) 1등 2등 2등 4등
+
+ 2. dense_rank()
+ - 동일한 값에 대해서 동일한 순위를 부여함.
+ - 공동 순위가 있을 때 다음 등수는 공동 순위의 개수에 상관없이 다음 순위를 부여함.
+ - ex) 1등 2등 2등 3등
+
+ 3. row_number()
+ - 동일한 값에 대해서도 다른 순위를 부여함.
+ - ex) 1등 2등 3등 4등
+
+ ※문제5) 사원의 연봉이 높은 순으로 순위를 결정하여 출력하시오.
+ - 사번, 사원명, 업무, 연봉, 순위를 출력하시오.
+ - 순위는 3가지 방법으로 출력하시오.
+ - rank(), dense_rank(), row_number() 함수를 사용하시오.
+
+ select eno 사번, ename 사원명, job 업무, salary 연봉,
+ rank() over(order by salary desc) RANK,
+ dense_rank() over(order by salary desc) DENSE_RANK,
+ row_number() over(order by salary desc) ROW_NUMBER
+ from employee
+
+##################################################################################################### 
+  < Cross Join (크로스 조인, 교차 조인) >
+ - 카테시안 프로덕트 (catesian product), 카테시안 곱
+ - select * from employee, department;
+ - ex) employee : 열수 : 8, 행수 : 14
+ - ex) department : 열수 : 3, 행수 : 4
+ - 조인 조건없이 두 개의 테이블을 연결한 것
+ - 열 수 : 2개의 테이블의 열수를 더한 값, 8 + 3 = 11
+ - 행 수 : 2개의 테이블의 행수를 곱한 값, 14 * 4 = 56
+ - 실무적으로 사용하는 방법이 아님. 개념으로만 알면 됨.
+
+ < 조인, join > ★★★★★
+ - 두 개 이상의 테이블 연결하여 하나의 결과를 출력하는 것
+
+ 예시) 사번이 7788인 사원이 근무하는 부서명을 출력하시오. 
+ # 1번 방법 - 조인을 사용하지 않았을 때 
+ - 단점 :  2개의 SQL을 사용해야함.
+ - employee 테이블에서 7788 사원의 부서번호를 구함. -> 20
+ select dno from employee where eno = 7788;
+ - department 테이블에서 20번 부서의 부서명을 구함 -> RESEARCH
+ select dname from department where dno = 20;
+
+ # 2번 방법 - 조인을 사용했을 때
+ - 장점 : 1개의 SQL을 사용하여 결과를 도출함.
+ select eno, dname 
+ rom employee, department 
+ where employee.dno = department.dno -> 조인 조건
+ and eno = 7788;			-> 일반 조건
+
+
+ [ 조인의 종류 ]
+ 1. 이퀴 조인 (Equi join, 동등 조인)
+ - 두 테이블에 모두 존재하는 컬럼(공통 컬럼)을 = (equal)로 연결하여 조인하는 방법.
+ - 실무에서 사용하는 대부분의 조인이 됨, 70 ~ 80%
+
+ ※문제1) 사번이 7900인 사원의 사번, 사원명, 업무, 부서번호, 부서명, 지역명을 출력하시오.
+ - 알리아스 사용하시오.
+ select eno 사번, ename 사원명, job 직업, employee.dno 부서번호, dname 부서명, loc 지역명
+ from employee, department
+ where employee.dno = department.dno
+ and eno = 7900
+
+ # 이퀴조인을 하는 방법 (절차)
+ 1-1.
+ - 각 테이블의 컴럼에 대한 접근은 테이블명.컬럼명을 사용한다.
+
+ select employee.eno 사번, employee.ename 사원명, employee.job 직업, employee.dno 부서번호, department.dname 부서명, department.loc 지역명
+ from employee, department
+ where employee.dno = department.dno
+ and employee.eno = 7900
+
+ 1-2.
+ - 한쪽 테이블에 존재하는 컬럼에 대한 테이블명은 생략할 수 있다.
+ - 두 개의 테이블에 모두 존재하는(조인 조건, 공통 컬럼) 컬럼은 테이블명을 생략할 수 없다.
+
+ select eno 사번, ename 사원명, job 직업, employee.dno 부서번호, dname 부서명, loc 지역명
+ from employee, department
+ where employee.dno = department.dno
+ and employee.eno = 7900
+
+ 1-3.
+ - 테이블명에 대해서 알리아스를 사용할 수 있다.
+ - 테이블명에서 알리아스를 사용할 때는  as를 사용할 수 없다.
+ - 테이블명에 대한 알리아스를 사용할 때는 테이블명을 사용할 수 없다.
+
+ select e.eno 사번, e.ename 사원명, e.job 직업, e.dno 부서번호, d.dname 부서명, d.loc 지역명
+ from employee e, department d
+ where e.dno = d.dno
+ and e.eno = 7900
+
+ 1-4.
+ - 한쪽 테이블에만 존재하는 컬럼에 대한 알리아스는 생략할 수 있다.
+ - 두 개의 테이블에 모두 존재하는 (조인 조건, 공통 컬럼) 컬럼의 알리아스는 생략할 수 없다.
+
+ select eno 사번, ename 사원명, job 직업, e.dno 부서번호, dname 부서명, loc 지역명
+ from employee e, department d
+ where e.dno = d.dno
+ and eno = 7900
+
+#####################################################################################################
+ [ 1. Equi Join  이퀴조인 ] 
+< 이퀴조인의 4가지 방법 >
+ ※문제2) 사번이 7900인 사원의 사번, 사원명, 업무, 부서번호, 부서명, 지역명을 출력하시오.
+
+ 1. Equi Join (동등 조인) -> 모든 SQL에서 사용이 가능
+ - 두 테이블에 모두 존재하는 컬럼을 =(equal)로 연결하여 조인하는 방법
+ - 문제점 1번: 두 개의 테이블에 모두 존재하는 컬럼의 알리아스(테이블명)를 생략할 수 없다.
+ - 문제점 2번: 조인 조건과 일반 조건이 명확하게 구분되지 않는다.
+
+ select eno 사번, ename 사원명, job 직업, e.dno 부서번호, dname 부서명, loc 지역명
+ from employee e, department d
+ where e.dno = d.dno -> 조인 조건
+ and eno = 7900	   -> 일반 조건
+
+ 2. Natural Join (자연 조인) -> oracle에서만 사용 가능
+ - 두 테이블명 사이에 natural join을 적는다. 조인 조건을 생략한다.
+ - 공통 컬럼에 대한 알리아스(테이블명)을 사용하면 안된다.
+ - 해결책 1 : 2개의 테이블에 모두 존재하는 컬럼의 알리아스를 생략할 수 있다.
+ - 해결책 2 : 테이블명 사이에 natural join을 명시하므로, 따로 조인 조건을 적을 필요가 없다.
+ - 문제점 1 : 어떤 컬럼을 통해서 조인이 되고 있는지를 알 수 없다.
+ - 문제점 2 : 조인이 되는 컬럼명이 같다는 전제하에 사용이 가능하고, 조인이 되는 컬럼명이 다를 때는 사용이 불가함.
+
+ select eno 사번, ename 사원명, job 직업, dno 부서번호, dname 부서명, loc 지역명
+ from employee natural join department
+ where eno = 7900
+
+ 3. Join Using -> Oracle에서만 사용 가능
+ - 두 테이블 사이에 Join을 적고, 조인이 되는 컬럼은 using절을 사용하여 명시한다.
+ - 해결책 1 : 2개의 테이블에 모두 존재하는 컬럼의 알리아스를 생략할 수 있다.
+ - 해결책 2 : 테이블명 사이에 join을 명시하므로, 따로 조인 조건을 적을 필요가 없다.
+ - 해결책 3 : using절을 사용하여 조인이 되는 컬럼을 명시하고 있다.
+ - 문제점 1 : 조인이 되는 컬럼명이 같다는 전제하에 사용이 가능하고, 조인이 되는 컬럼명이 다를 때는 사용이 불가함.
+
+ select eno , ename, job, dno, dname, loc
+ from employee join department
+ using(dno)
+ where eno = 7900
+
+ 4. Inner Join(Join On 내부 조인) -> 모든 SQL에서 사용이 가능
+ - 두 테이블 사이에 inner join을 적고, 조인이 되는 컬럼은 on절을 사용하여 명시한다.
+ - Inner는 생략이 가능하다.
+ - 해결책 1 : inner join과 on절을 사용하여 조인이 되는 컬럼을 명시하여 사용한다. 
+ - 해결책 2 : 두 개의 테이블에서 조인이 되는 컬럼명이 달라도 사용이 가능하다.
+ - 문제점 1 : 두 개의 테이블에 모두 존재하는(조인 조건, 공통 컬럼) 컬럼은 반드시 알리아스를 사용해야 함.
+
+select eno , ename, job, e.dno, dname, loc
+from employee e inner join department d
+on e.dno = d.dno
+where eno = 7900
+
+ <  이퀴 조인 확인 학습 >
+ - 이퀴 조인의 4가지 방법으로 문제를 해결하시오.
+ 문제1) NEW YORK에서 근무하는 사원의 사번, 사원명, 부서번호, 부서명을 사원명의 오름차순으로 출력하시오.
+ select eno, ename, e.dno, dname, loc
+ from employee e, department d
+ where e.dno = d.dno
+ and loc = 'NEW YORK'
+ order by ename asc
+
+  select eno, ename, dno, dname,loc
+  from employee natural join department
+  where loc = 'NEWYORK'
+  order by ename
+
+ select eno, ename, dno, dname,loc
+ from employee join department
+ using(dno)
+ where loc = 'NEW YORK'
+ order by ename
+
+ select eno, ename, e.dno, dname,loc
+ from employee e inner join department d
+ on e.dno = d.dno
+ where loc = 'NEW YORK'
+ order by ename asc
+
+
+ 문제2)10번 부서에서 근무하는 사원의 사번, 사원명, 업무, 부서번호, 부서명, 지역명을 사번의 오름차순으로 출력하시오.
+
+  select eno, ename, dno, dname,loc
+  from employee natural join department
+  where dno = 10
+  order by eno asc
+
+ 
+
+ 문제3) 성과급을 받을 수 있는 사원의 사번, 사원명, 업무, 연봉, 커미션, 부서번호, 부서명을 성과급의 내림차순으로 출력하시오.
+
+ select eno, ename, job, salary, commission, e.dno, dname
+ from employee e, department d
+ where e.dno = d.dno
+ and commission is not null
+ order by commission desc
+
+ select eno, ename, job salary, commission, dno, dname
+ from employee natural join department
+ where commission is not null
+ order by commission desc
+
+ select eno, ename, job salary, commission, dno, dname
+ from employee join department
+ using(dno)
+ where commission is not null
+ order by commission desc
+
+select eno, ename, job, salary, commission, e.dno, dname
+from employee e inner join department d
+on e.dno = d.dno
+where commission is not null
+order by commission desc
+
+#######################################################################################################
+ [ 2.Non-Equi Join (넌 이퀴 조인) ]
+ - equal을 사용하지 않는 조인
+ - 많이 사용하지는 않는 조인
+
+ 문제) 사번, 사원명, 연봉, 연봉등급을 연봉의 내림차순으로 출력하시오.
+ select eno, ename, salary, grade
+ from employee, salgrade
+ where salary between losal and hisal
+ order by salary desc
+
+########################################################################################################
+ [ 3. self join (셀프 조인, 자체 조인) ]
+ - 하나의 테이블을 2개의 테이블로 연결하여 조인하는 것
+ - 이퀴조인의 일종
+ - 이퀴조인 4가지 중에서 이퀴조인, inner join으로 사용이 가능
+ - 이퀴조인 4가지 중에서 조인이 되는 컬럼명이 같다는 전제하에 사용하는 natural join, join using은 사용이 불가함.
+ - 문제점 : 조인 컬럼이 널이면 널인 결과가 출력되지 않음.
+
+ 문제1) 사번, 사원명, 관리자번호, 관리자명을 사번의 오름차순으로 출력하시오.
+ - equi join,이퀴 조인
+ select e.eno 사번, e.ename 사원명, m.eno 관리자번호, m.ename 관리자명
+ from employee e, employee m
+ where e.manager = m.eno
+ order by e.eno
+
+ - inner join,이너 조인 
+ select e.eno 사번, e.ename 사원명, m.eno 관리자번호, m.ename 관리자명
+ from employee e inner join employee m
+ on e.manager = m.eno
+ order by e.eno
+
+ 문제2) SCOTT 사원과 동일한 부서에서 근무하는 사원의 사번, 사원명, 부서번호를 SCOTT은 제외하고 출력하시오.
+ - 셀프조인 -> 이퀴조인, 이너조인
+
+ select o.eno, o.ename, o.dno
+ from employee s, employee o
+ where s.dno = o.dno
+ and s.ename = 'SCOTT'
+ and o.ename <> 'SCOTT'
+ order by o.dno
+
+ select o.eno, o.ename, o.dno
+ from employee s inner join employee o
+ on s.dno = o.dno
+ where s.ename = 'SCOTT'
+ and o.ename <> 'SCOTT'
+ order by o.dno
+ 
+ 문제3) WARD 사원보다 늦게 입사한 사원의 사번, 사원명, 입사일을 최근 입사일 순으로 출력하시오.
+ - 셀프조인 -> 이퀴조인, 이너조인
+
+ select o.eno, o.ename, o.hiredate
+ from employee w , employee o
+ where w.hiredate < o.hiredate
+ and w.ename = 'WARD'
+ order by o.hiredate desc
+
+ select o.eno, o.ename, o.hiredate
+ from employee w inner join employee o
+ on w.hiredate < o.hiredate
+ where w.ename = 'WARD'
+ order by o.hiredate desc
+
+#######################################################################################################
+ [ 4. outer join (외부 조인) ]
+ - 이퀴 조인은 결과가 널인 데이터 출력하지 않음
+ - 아우터 조인은 조인의 결과가 널인 경우도 출력하도록 하는 조인
+ - outer는 생략이 가능.
+
+ < 아우터 조인의 종류 >
+ 4-1. Left Outer Join
+ - 왼쪽 값에 대한 오른쪽 결과값이 널일 때 출력하도록 하는 조인
+ - 가장 많이 사용
+ 4-2. Right Outer Join
+ - 오른쪽 값에 대한 왼쪽 결과값이 널일 때 출력하도록 하는 조인
+ 4-3. Full Outer Join
+ - 왼쪽, 오른쪽 모두에 대한 결과값이 널일 때 출력하도록 하는 조인
+
+ # left outer join
+ 문제1) 사번, 사원명, 관리자번호, 관리자명을 사번순으로 출력하시오.
+ - 관리자가 없는 사원도 출력하도록 하시오.
+ - 방법 1 - left outer join
+ select e.eno, e.ename, m.eno, m.ename
+ from employee e left outer join employee m
+ on e.manager = m.eno
+
+ - 방법 2 - inner join, 널값이 있는 쪽의 조인 필드에 (+)를 적어줌
+ select e.eno, e.ename, m.eno, m.ename
+ from employee e join employee m
+ on e.manager = m.eno(+)
+
+ # right outer join
+ 문제2) 사번, 사원명, 관리자번호, 관리자명을 관리자의 사번순으로 출력하시오.
+ - 관리자가 부하직원이 없어도 출력하도록 하시오.
+ - 방법 1 - right outer join
+
+ select e.eno, e.ename, m.eno, m.ename
+ from employee e right outer join employee m
+ on e.manager = m.eno
+ order by m.eno
+
+ - 방법 2 - inner join, 널값이 있는 왼쪽의 조인 필드의 뒤에 (+)를 적어줌
+ select e.eno, e.ename, m.eno, m.ename
+ from employee e inner join employee m
+ on e.manager(+) = m.eno
+ order by m.eno
+
+ # full outer join 
+ - (+)를 사용할 수 없다.
+ 문제3) 사번, 사원명, 관리자번호, 관리자명을 사원의 사번순으로 출력하시오.
+ - 관리자가 없는 사원과 부하직원이 없는 관리자 모두 출력하도록 하시오.
+
+ select e.eno, e.ename, m.eno, m.ename
+ from employee e full outer join employee m
+ on e.manager = m.eno
+ order by e.eno
+
+########################################################################################################
+ [ 5. SubQuery(서브쿼리) ] ★★★★★
+ - 메인 쿼리 안에 서브쿼리가 포함되어 있는 SQL문
+ 
+ 예시) SCOTT보다 많은 연봉을 받는 사원의 사원명과 연봉을 출력하시오.
+ # 1번 - subquery를 사용하지 않을 때
+ - 단점 : 2번의 SQL문을 사용해야 한다.
+ - 1-1. scott의 연봉을 찾는다. -> 3000
+ select * from employee where ename = 'SCOTT';
+ - 1-2. 연봉이 3000보다 많이 받는 사원의 사원명과 연봉을 찾는다.
+ select ename, salary from employee where salary > 3000;
+
+ # 2번 - 서브쿼리를  사용할 때
+ - 장점 : 1개의 SQL문으로 결과를 확인할 수 있다.
+ select ename, salary from employee
+ where salary > (select salary from employee where ename = 'SCOTT')
+
+ < 서브쿼리 확인 학습 >
+ -  단일행 서브쿼리
+ 문제1) 최저연봉을 받는 사원의 사번, 사원명, 연봉을 출력하시오.
+ select eno, ename, salary from employee
+ where salary = (select min(salary) from employee)
+
+ - 단일행 서브쿼리 
+ 문제2) 사번이 7788인 사원과 업무가 같은 사원의 사번, 사원명, 업무를 출력하시오.
+ select eno, ename, job from employee
+ where job = (select job from employee where eno = 7788)
+
+ - 단일행 서브쿼리
+ 문제3) 사번이 7499인 사원보다 연봉을 많이 받는 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+ select eno, ename, job, salary from employee
+ where salary > (select salary from employee where eno = 7499)
+
+ - 단일행 서브쿼리
+ 문제4) BLAKE와 동일한 부서에 속한 사원의 사번, 사원명, 부서번호, 입사일을 BLAKE는 제외하고 출력하시오.
+ select eno, ename, dno, hiredate from employee
+ where job = (select job from employee where ename = 'BLAKE')
+ and ename <> 'BLAKE'
+ 
+ - 단일행 서브쿼리
+ 문제5) 사원의 평균연봉보다 많은 연봉을 받는 사원의 사번, 사원명, 연봉을 출력하시오.
+ select eno, ename, salary from employee
+ where salary > (select avg(salary) from employee)
+
+######################################################################################################
+ < 서브쿼리의 종류 >
+ 1. 단일행 서브쿼리 - 서브쿼리의 결과가 오직 1개인 서브쿼리
+ 2. 다중행 서브쿼리 - 서브쿼리의 결과가 한개 이상인 서브쿼리
+
+ < 서브쿼리의 종류에 따라 연산자 >
+ 1. 단일행 서브쿼리
+ - =, <>, >, >=, <, <=
+ 2. 다중행 서브쿼리
+ - in : 메인쿼리의 비교조건이 서브쿼리의 결과 중에서 하나라도 일치할 때 사용, =any
+ - all : 메인쿼리의 비교조건이 서브쿼리의 결과를 모두 만족할 때 사용
+ --- >all : 메인쿼리가 서브쿼리의 모든 결과보다 크면 참.
+ --- <all : 메인쿼리가 서브쿼리의 모든 결과보다 작으면 참.
+ - any : 메인쿼리의 비교조건이 서브쿼리의 결과를 하나라도 만족할 때 사용, any 대신에 some을 사용할 수도 있음, 대개는 any를 사용함.
+ --- >any : 메인쿼리가 서브쿼리의 결과보다 하나라도 크면 참.
+ --- <any : 메인쿼리가 서브쿼리의 결과보다 하나라도 작으면 참.
+ - exists : 메인쿼리가 서브쿼리의 결과를 만족하는 값이 존재하는지의 여부를 확인
+
+ < 서브쿼리 문제를 해결하는 단계 >
+ 1. 서브쿼리를 사용하는 문제인지를 파악
+ 2. 단일행 서브쿼리인지 다중행 서브쿼리 문제인지를 파악
+ 3. 다중행 서브쿼리일 때는 any와 all중에서 어떤 것을 사용할지를 파악
+
+ - 다중행 서브쿼리
+ 문제1) 부서별 최소연봉을 받는 사원의 사번, 사원명, 부서번호, 연봉을 출력하시오.
+
+ - 에러 발생 -> in 연산자를 = 연산자로 잘못 사용했을 때 
+ - 다중행 서브쿼리 문제를 단일행 서브쿼리 연산자를 사용하여 풀었을 때 발생하는 에러
+ - ORA-01427: single-row subquery returns more than one row
+
+ select eno, ename, job, dno, salary from employee
+ where salary in (select min(salary) from employee group by dno)
+
+ - 다중행 서브쿼리
+ 문제2) 업무가 SALSEMAN이 아니면서, 업무가 SALESMAN인 모든 사원보다 연봉이 작은 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+ select eno, ename, job, salary from employee
+ where salary <all (select salary from employee where job = 'SALESMAN')
+ and job <> 'SALESMAN'
+ order by salary asc
+
+ - 다중행 서브쿼리
+ 문제3) 업무가 SALESMAN이 아니면서, 업무가 SALESMAN인 임의의 사원보다 연봉이 작은 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+ select eno, ename, job, salary from employee
+ where salary <any (select salary from employee where job = 'SALESMAN')
+ and job <> 'SALESMAN'
+ order by salary asc
+
+ - 다중행 서브쿼리
+ 문제4) 사원명에 K가 포함된 사원과 같은 부서에서 근무하는 사원의 사번, 사원명, 부서번호를 출력하시오.
+ select eno, ename, dno from employee
+ where dno in (select dno from employee where ename like '%K%')
+
+ - 다중행 서브쿼리
+ 문제5) 부서별 최저연봉이 30번 부서의 최저연봉보다 큰 부서번호, 최저연봉을 출력하시오.
+select dno, min(salary) from employee
+group by dno 
+having min(salary) > (select min(salary) from employee where dno = 30)
+
+ - 다중행 서브쿼리
+ 문제6) 업무가 ANALYST인 모든 사원보다 연봉이 작으면서, ANALYST가 아닌 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+select eno, ename, job, salary from employee
+where salary <all (select salary from employee where job = 'ANALYST')
+
+ - 다중행 서브쿼리
+ 문제7) 업무가 ANALYST인 임의의 사원보다 연봉이 작으면서, ANALYST가 아닌 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+select eno, ename, job, salary from employee
+where salary <any (select salary from employee where job = 'ANALYST')
+
+ - 단일행 서브쿼리 + 단일행 서브쿼리
+ 문제8) 사원의 평균연봉보다 많은 연봉을 받고, 이름에 S가 포함된 사원과 같은 부서에서 근무하는 사원의 사번, 사원명, 연봉, 부서번호를 출력하시오.
+ select eno, ename, salary, dno from employee
+ where salary > (select avg(salary) from employee)
+ and dno in (select dno from employee where ename like '%S%')
+ 
+ 문제9) CHICAGO 지역에서 근무하는 사원들 중에서 BLAKE가 관리자인 사원의 사번, 사원명, 업무, 부서번호, 관리자번호를 출력하시오.
+ - 방법1 - 단일행 서브쿼리 + 단일행 서브쿼리
+ select eno, ename, job, dno, manager from employee
+ where dno = (select dno from department where loc = 'CHICAGO')
+ and manager = (select eno from employee where ename = 'BLAKE')
+
+ - 방법2 - 서브쿼리 + 조인
+ select eno, ename, job, e.dno, manager
+ from employee e, department d
+ where e.dno = d.dno
+ and loc = 'CHICAGO'
+ and manager = (select eno from employee where ename = 'BLAKE') 
+
+ - 다중행 서브쿼리
+ 문제10) 모든 부서별 평균연봉보다 많은 연봉을 받는 사원의 사번, 사원명, 연봉, 부서번호를 출력하시오.
+ select eno, ename, salary, dno from employee
+ where salary >all (select avg(salary) from employee group by dno)
+
+ - 다중행 서브쿼리
+ 문제11) 어느 부서별 최고연봉보다 많은 연봉을 받는 사원의 사번, 사원명, 연봉, 부서번호를 출력하시오.
+ select eno, ename, salary, dno from employee
+ where salary >any (select max(salary) from employee group by dno)
+
+ - 단일행 서브쿼리 + 단일행 서브쿼리
+ 문제12) FORD 사원과 관리자와 부서번호가 같은 사원의 사번, 사원명, 관리자번호, 부서번호를 출력하시오.
+ - 방법1 - 단일행 서브쿼리 + 단일행 서브쿼리
+ select eno, ename, manager, dno from employee
+ where manager = (select eno from employee where ename = 'FORD')
+ and dno = (select dno from employee where ename = 'FORD')
+
+ 방법2 - 다중열 서브쿼리 -> 동일한 서브쿼리에 대해서 열이 2개 이상일 때
+ select eno, ename, manager, dno from employee
+ where (manager,dno) = (select eno,dno from employee where ename = 'FORD')
+
+ - exists : 메인쿼리가 서브쿼리의 결과를 만족하는 값이 존재하는지의 여부를 확인
+ 문제13) 연봉이 3000이상인 사원이 존재할 때, 모든 사원의 사번, 사원명, 연봉을 출력하시오.
+ -> 연봉이 3000이상인 모든 사원의 연봉을 확인할 수 있음.
+ select eno, ename, salary from employee
+ where exists (select * from employee where salary >= 3000)
+
+ 문제14) 연봉이 6000이상인 사원이 존재할 때, 모든 사원의 사번, 사원명, 연봉을 출력하시오.
+ -> 연봉이 6000이상인 사원이 존재하지 않으므로, 사원의 연봉을 확인할 수 없음.
+ select eno, ename, salary from employee
+ where exists (select * from employee where salary >= 6000)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

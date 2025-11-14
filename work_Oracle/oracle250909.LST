@@ -1,0 +1,998 @@
+SQL> ed
+SP2-0107: Nothing to save.
+SQL> select * from employee;
+
+       ENO ENAME                JOB                   MANAGER HIREDATE     SALARY COMMISSION        DNO                 
+---------- -------------------- ------------------ ---------- -------- ---------- ---------- ----------                 
+      7369 SMITH                CLERK                    7902 80/12/17        800                    20                 
+      7499 ALLEN                SALESMAN                 7698 81/02/20       1600        300         30                 
+      7521 WARD                 SALESMAN                 7698 81/02/22       1250        500         30                 
+      7566 JONES                MANAGER                  7839 81/04/02       2975                    20                 
+      7654 MARTIN               SALESMAN                 7698 81/09/28       1250       1400         30                 
+      7698 BLAKE                MANAGER                  7839 81/05/01       2850                    30                 
+      7782 CLARK                MANAGER                  7839 81/06/09       2450                    10                 
+      7788 SCOTT                ANALYST                  7566 87/07/13       3000                    20                 
+      7839 KING                 PRESIDENT                     81/11/17       5000                    10                 
+      7844 TURNER               SALESMAN                 7698 81/09/08       1500          0         30                 
+      7876 ADAMS                CLERK                    7788 87/07/13       1100                    20                 
+      7900 JAMES                CLERK                    7698 81/12/03        950                    30                 
+      7902 FORD                 ANALYST                  7566 81/12/03       3000                    20                 
+      7934 MILLER               CLERK                    7782 82/01/23       1300                    10                 
+
+14 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by job)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by job)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        20       1100                                                                                                   
+        10       1300                                                                                                   
+        10       2450                                                                                                   
+        20       2975                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        20       1100                                                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        10       5000                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+        20       2975                                                                                                   
+        10       2450                                                                                                   
+        10       1300                                                                                                   
+        20       1100                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary in (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary in (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        10       1300                                                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        20       1100                                                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        10       5000                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+        20       2975                                                                                                   
+        10       2450                                                                                                   
+        10       1300                                                                                                   
+        20       1100                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by salary)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by salary)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        10       5000                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+        20       2975                                                                                                   
+        10       2450                                                                                                   
+        10       1300                                                                                                   
+        20       1100                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by salary)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by salary)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        20       1100                                                                                                   
+        10       1300                                                                                                   
+        10       2450                                                                                                   
+        20       2975                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by job)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by job)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        20       1100                                                                                                   
+        10       1300                                                                                                   
+        10       2450                                                                                                   
+        20       2975                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where dno <any (select dno from employee group by min(salary))
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where dno <any (select dno from employee group by min(salary))
+  3* and dno <> '30'
+where dno <any (select dno from employee group by min(salary))
+                                                  *
+ERROR at line 2:
+ORA-00934: group function is not allowed here 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary <any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        20        800                                                                                                   
+        20       1100                                                                                                   
+
+SQL> e
+SP2-0042: unknown command "e" - rest of line ignored.
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+SQL> r
+  1  select dno, salary from employee
+  2  where salary >any (select min(salary) from employee group by dno)
+  3* and dno <> '30'
+
+       DNO     SALARY                                                                                                   
+---------- ----------                                                                                                   
+        10       5000                                                                                                   
+        20       3000                                                                                                   
+        20       3000                                                                                                   
+        20       2975                                                                                                   
+        10       2450                                                                                                   
+        10       1300                                                                                                   
+        20       1100                                                                                                   
+
+7 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, dno from employee
+  2   where job in (select job from employee where ename like '%K%')
+  3*  and job <> 'PRESIDENT'
+SQL> r
+  1   select eno, ename, dno from employee
+  2   where job in (select job from employee where ename like '%K%')
+  3*  and job <> 'PRESIDENT'
+
+       ENO ENAME                       DNO                                                                              
+---------- -------------------- ----------                                                                              
+      7782 CLARK                        10                                                                              
+      7698 BLAKE                        30                                                                              
+      7566 JONES                        20                                                                              
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, dno from employee
+  2   where dno in (select dno from employee where ename like '%K%')
+  3*  and job <> 'PRESIDENT'
+SQL> r
+  1   select eno, ename, dno from employee
+  2   where dno in (select dno from employee where ename like '%K%')
+  3*  and job <> 'PRESIDENT'
+
+       ENO ENAME                       DNO                                                                              
+---------- -------------------- ----------                                                                              
+      7900 JAMES                        30                                                                              
+      7844 TURNER                       30                                                                              
+      7698 BLAKE                        30                                                                              
+      7654 MARTIN                       30                                                                              
+      7521 WARD                         30                                                                              
+      7499 ALLEN                        30                                                                              
+      7934 MILLER                       10                                                                              
+      7782 CLARK                        10                                                                              
+
+8 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, dno from employee
+  2*  where dno in (select dno from employee where ename like '%K%')
+SQL> r
+  1   select eno, ename, dno from employee
+  2*  where dno in (select dno from employee where ename like '%K%')
+
+       ENO ENAME                       DNO                                                                              
+---------- -------------------- ----------                                                                              
+      7900 JAMES                        30                                                                              
+      7844 TURNER                       30                                                                              
+      7698 BLAKE                        30                                                                              
+      7654 MARTIN                       30                                                                              
+      7521 WARD                         30                                                                              
+      7499 ALLEN                        30                                                                              
+      7934 MILLER                       10                                                                              
+      7839 KING                         10                                                                              
+      7782 CLARK                        10                                                                              
+
+9 rows selected.
+
+SQL> r
+  1   select eno, ename, dno from employee
+  2*  where dno in (select dno from employee where ename like '%K%')
+
+       ENO ENAME                       DNO                                                                              
+---------- -------------------- ----------                                                                              
+      7900 JAMES                        30                                                                              
+      7844 TURNER                       30                                                                              
+      7698 BLAKE                        30                                                                              
+      7654 MARTIN                       30                                                                              
+      7521 WARD                         30                                                                              
+      7499 ALLEN                        30                                                                              
+      7934 MILLER                       10                                                                              
+      7839 KING                         10                                                                              
+      7782 CLARK                        10                                                                              
+
+9 rows selected.
+
+SQL> select dno, salary from employee group by dno;
+select dno, salary from employee group by dno
+            *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> eded
+SP2-0042: unknown command "eded" - rest of line ignored.
+SQL> ed
+Wrote file afiedt.buf
+
+  1  group by dno 
+  2* having min(salary) > (select min(salary) from employee where dno = 30)
+SQL> r
+  1  group by dno 
+  2* having min(salary) > (select min(salary) from employee where dno = 30)
+group by dno 
+*
+ERROR at line 1:
+ORA-00900: invalid SQL statement 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select dno, min(salary) from employee
+  2  group by dno 
+  3* having min(salary) > (select min(salary) from employee where dno = 30)
+SQL> r
+  1  select dno, min(salary) from employee
+  2  group by dno 
+  3* having min(salary) > (select min(salary) from employee where dno = 30)
+
+       DNO MIN(SALARY)                                                                                                  
+---------- -----------                                                                                                  
+        10        1300                                                                                                  
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, salary from employee
+  2* where salary <all (select salary from employee where job = 'ANALYST')
+SQL> r
+  1  select eno, ename, job, salary from employee
+  2* where salary <all (select salary from employee where job = 'ANALYST')
+
+       ENO ENAME                JOB                    SALARY                                                           
+---------- -------------------- ------------------ ----------                                                           
+      7566 JONES                MANAGER                  2975                                                           
+      7698 BLAKE                MANAGER                  2850                                                           
+      7782 CLARK                MANAGER                  2450                                                           
+      7499 ALLEN                SALESMAN                 1600                                                           
+      7844 TURNER               SALESMAN                 1500                                                           
+      7934 MILLER               CLERK                    1300                                                           
+      7521 WARD                 SALESMAN                 1250                                                           
+      7654 MARTIN               SALESMAN                 1250                                                           
+      7876 ADAMS                CLERK                    1100                                                           
+      7900 JAMES                CLERK                     950                                                           
+      7369 SMITH                CLERK                     800                                                           
+
+11 rows selected.
+
+SQL> select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee where like '%S%');
+where salary > (select avg(salary) from employee where like '%S%')
+                                                       *
+ERROR at line 2:
+ORA-00936: missing expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee group by dno)
+  3* and ename like '%S%'
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee group by dno)
+  3* and ename like '%S%'
+where salary > (select avg(salary) from employee group by dno)
+                *
+ERROR at line 2:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> select eno, ename, salary, dno from employee
+  2  where salary >all (select avg(salary) from employee group by job);
+
+no rows selected
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2* where salary >all (select avg(salary) from employee group by dno)
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2* where salary >all (select avg(salary) from employee group by dno)
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7566 JONES                      2975         20                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7902 FORD                       3000         20                                                                   
+      7839 KING                       5000         10                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2* where salary >all (select avg(salary) from employee group by dno)
+SQL> select eno, ename, avg(salary), dno from employee gruop by job;
+select eno, ename, avg(salary), dno from employee gruop by job
+                                                        *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select eno, ename, avg(salary), dno from employee group by job;
+select eno, ename, avg(salary), dno from employee group by job
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select eno, ename, avg(salary), dno from employee group by dno;
+select eno, ename, avg(salary), dno from employee group by dno
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select eno, ename, avg(salary), dno from employee;
+select eno, ename, avg(salary), dno from employee
+       *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> select eno, ename, avg(salary), dno from employee group by department;
+select eno, ename, avg(salary), dno from employee group by department
+                                                           *
+ERROR at line 1:
+ORA-00904: "DEPARTMENT": invalid identifier 
+
+
+SQL> select eno, ename, avg(salary), dno from employee group by ename;
+select eno, ename, avg(salary), dno from employee group by ename
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select eno, ename, avg(salary) from employee group by job;
+select eno, ename, avg(salary) from employee group by job
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select avg(salary), dno, ename from employee group by dno;
+select avg(salary), dno, ename from employee group by dno
+                         *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select avg(salary) , job group by job;
+select avg(salary) , job group by job
+                         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select avg(salary) , job from employee group by job;
+
+AVG(SALARY) JOB                                                                                                         
+----------- ------------------                                                                                          
+     1037.5 CLERK                                                                                                       
+       1400 SALESMAN                                                                                                    
+       5000 PRESIDENT                                                                                                   
+ 2758.33333 MANAGER                                                                                                     
+       3000 ANALYST                                                                                                     
+
+SQL> select avg(salary) ,eno, job from employee group by job;
+select avg(salary) ,eno, job from employee group by job
+                    *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select avg(salary) ,eno, job from employee group by eno;
+select avg(salary) ,eno, job from employee group by eno
+                         *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select avg(salary) ,eno, job from employee group by job;
+select avg(salary) ,eno, job from employee group by job
+                    *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> select avg(salary) ,eno from employee group by eno;
+
+AVG(SALARY)        ENO                                                                                                  
+----------- ----------                                                                                                  
+        800       7369                                                                                                  
+       1600       7499                                                                                                  
+       1250       7521                                                                                                  
+       2975       7566                                                                                                  
+       1250       7654                                                                                                  
+       2850       7698                                                                                                  
+       2450       7782                                                                                                  
+       3000       7788                                                                                                  
+       5000       7839                                                                                                  
+       1500       7844                                                                                                  
+       1100       7876                                                                                                  
+        950       7900                                                                                                  
+       3000       7902                                                                                                  
+       1300       7934                                                                                                  
+
+14 rows selected.
+
+SQL> select avg(salary) ,dno from employee group by dno;
+
+AVG(SALARY)        DNO                                                                                                  
+----------- ----------                                                                                                  
+ 1566.66667         30                                                                                                  
+       2175         20                                                                                                  
+ 2916.66667         10                                                                                                  
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >any (select avg(salary) from employee group by dno)
+SQL> r
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >any (select avg(salary) from employee group by dno)
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7839 KING                       5000         10                                                                   
+      7902 FORD                       3000         20                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7566 JONES                      2975         20                                                                   
+      7698 BLAKE                      2850         30                                                                   
+      7782 CLARK                      2450         10                                                                   
+      7499 ALLEN                      1600         30                                                                   
+
+7 rows selected.
+
+SQL> select eno, ename, salary, dno from employee;
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7369 SMITH                       800         20                                                                   
+      7499 ALLEN                      1600         30                                                                   
+      7521 WARD                       1250         30                                                                   
+      7566 JONES                      2975         20                                                                   
+      7654 MARTIN                     1250         30                                                                   
+      7698 BLAKE                      2850         30                                                                   
+      7782 CLARK                      2450         10                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7839 KING                       5000         10                                                                   
+      7844 TURNER                     1500         30                                                                   
+      7876 ADAMS                      1100         20                                                                   
+      7900 JAMES                       950         30                                                                   
+      7902 FORD                       3000         20                                                                   
+      7934 MILLER                     1300         10                                                                   
+
+14 rows selected.
+
+SQL> select eno, ename, salary, dno from employee order by desc;
+select eno, ename, salary, dno from employee order by desc
+                                                      *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> select eno, ename, salary, dno from employee;
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7369 SMITH                       800         20                                                                   
+      7499 ALLEN                      1600         30                                                                   
+      7521 WARD                       1250         30                                                                   
+      7566 JONES                      2975         20                                                                   
+      7654 MARTIN                     1250         30                                                                   
+      7698 BLAKE                      2850         30                                                                   
+      7782 CLARK                      2450         10                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7839 KING                       5000         10                                                                   
+      7844 TURNER                     1500         30                                                                   
+      7876 ADAMS                      1100         20                                                                   
+      7900 JAMES                       950         30                                                                   
+      7902 FORD                       3000         20                                                                   
+      7934 MILLER                     1300         10                                                                   
+
+14 rows selected.
+
+SQL> select eno, ename, salary, dno from employee order by dno desc;
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7698 BLAKE                      2850         30                                                                   
+      7844 TURNER                     1500         30                                                                   
+      7499 ALLEN                      1600         30                                                                   
+      7654 MARTIN                     1250         30                                                                   
+      7521 WARD                       1250         30                                                                   
+      7900 JAMES                       950         30                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7566 JONES                      2975         20                                                                   
+      7369 SMITH                       800         20                                                                   
+      7876 ADAMS                      1100         20                                                                   
+      7902 FORD                       3000         20                                                                   
+      7839 KING                       5000         10                                                                   
+      7934 MILLER                     1300         10                                                                   
+      7782 CLARK                      2450         10                                                                   
+
+14 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >all (select max(salary) from employee group by dno)
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >any (select max(salary) from employee group by dno)
+SQL> r
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >any (select max(salary) from employee group by dno)
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7839 KING                       5000         10                                                                   
+      7902 FORD                       3000         20                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7566 JONES                      2975         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >any (select max(salary) from employee group by dno)
+SQL> r
+  1   select eno, ename, salary, dno from employee
+  2*  where salary >any (select max(salary) from employee group by dno)
+
+       ENO ENAME                    SALARY        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7839 KING                       5000         10                                                                   
+      7902 FORD                       3000         20                                                                   
+      7788 SCOTT                      3000         20                                                                   
+      7566 JONES                      2975         20                                                                   
+
+SQL> select eno, ename, job, dno, manager from employee
+  2  group by loc = 'CHICAGO';
+group by loc = 'CHICAGO'
+             *
+ERROR at line 2:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2* group by loc = 'CHICAGO'
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2* group by loc = 'CHICAGO'
+group by loc = 'CHICAGO'
+             *
+ERROR at line 2:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select eno, ename, manager, dno from employee
+  2  where manager = (select manager from employee where ename = 'FORD');
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7788 SCOTT                      7566         20                                                                   
+      7902 FORD                       7566         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, manager, dno from employee
+  2* where manager = (select manager from employee where ename = 'FORD')
+SQL> select eno, ename, salary, dno from employee
+  2  where salary > (select avg(salary) from employee group by job)
+  3  and ename like '%S%';
+where salary > (select avg(salary) from employee group by job)
+                *
+ERROR at line 2:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2* where salary > (select avg(salary) from employee group by job)
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2* where salary > (select avg(salary) from employee group by job)
+where salary > (select avg(salary) from employee group by job)
+                *
+ERROR at line 2:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2* where salary > (select avg(salary) from employee group by dno)
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2* where salary > (select avg(salary) from employee group by dno)
+where salary > (select avg(salary) from employee group by dno)
+                *
+ERROR at line 2:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  group by dno
+  3* having avg(salary) < (select salary from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2  group by dno
+  3* having avg(salary) < (select salary from employee where ename like '%S%')
+select eno, ename, salary, dno from employee
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, salary, dno from employee
+  2  group by dno
+  3* having avg(salary) < (select avg(salary) from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, salary, dno from employee
+  2  group by dno
+  3* having avg(salary) < (select avg(salary) from employee where ename like '%S%')
+select eno, ename, salary, dno from employee
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by dno
+  3* having avg(salary) < (select avg(salary) from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by dno
+  3* having avg(salary) < (select avg(salary) from employee where ename like '%S%')
+select eno, ename, avg(salary), dno from employee
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by dno
+  3* having avg(salary) > (select avg(salary) from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by dno
+  3* having avg(salary) > (select avg(salary) from employee where ename like '%S%')
+select eno, ename, avg(salary), dno from employee
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by avg(salary)
+  3* having avg(salary) > (select avg(salary) from employee where ename like '%S%')
+SQL> r
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by avg(salary)
+  3* having avg(salary) > (select avg(salary) from employee where ename like '%S%')
+group by avg(salary)
+         *
+ERROR at line 2:
+ORA-00934: group function is not allowed here 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, avg(salary), dno from employee
+  2  group by avg(salary)
+  3* having avg(salary) > (select avg(salary) from employee where ename like '%S%')
+SQL> select eno, ename, job, dno, manager from employee
+  2  where manager in (select manager from employee where ename = 'BLAKE');
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7782 CLARK                MANAGER                    10       7839                                                
+      7698 BLAKE                MANAGER                    30       7839                                                
+      7566 JONES                MANAGER                    20       7839                                                
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager <all (select manager from employee where ename = 'BLAKE')
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager <all (select manager from employee where ename = 'BLAKE')
+
+       ENO ENAME                JOB                       DNO    MANAGER                                                
+---------- -------------------- ------------------ ---------- ----------                                                
+      7876 ADAMS                CLERK                      20       7788                                                
+      7934 MILLER               CLERK                      10       7782                                                
+      7844 TURNER               SALESMAN                   30       7698                                                
+      7900 JAMES                CLERK                      30       7698                                                
+      7499 ALLEN                SALESMAN                   30       7698                                                
+      7521 WARD                 SALESMAN                   30       7698                                                
+      7654 MARTIN               SALESMAN                   30       7698                                                
+      7902 FORD                 ANALYST                    20       7566                                                
+      7788 SCOTT                ANALYST                    20       7566                                                
+
+9 rows selected.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3*  and dno
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3*  and dno
+ and dno
+       *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2*  where manager = (select manager from employee where ename = 'FORD')
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2*  where manager = (select manager from employee where ename = 'FORD')
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7788 SCOTT                      7566         20                                                                   
+      7902 FORD                       7566         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3* and dno = 20
+SQL> r
+  1   select eno, ename, manager, dno from employee
+  2   where manager = (select manager from employee where ename = 'FORD')
+  3* and dno = 20
+
+       ENO ENAME                   MANAGER        DNO                                                                   
+---------- -------------------- ---------- ----------                                                                   
+      7788 SCOTT                      7566         20                                                                   
+      7902 FORD                       7566         20                                                                   
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager <all (select manager from employee where ename = 'BLAKE')
+  3* and loc = 'CHICAGO'
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager <all (select manager from employee where ename = 'BLAKE')
+  3* and loc = 'CHICAGO'
+and loc = 'CHICAGO'
+    *
+ERROR at line 3:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager <all (select manager from employee where ename = 'BLAKE')
+  3* and LOC = 'CHICAGO'
+SQL> r
+  1  select eno, ename, job, dno, manager from employee
+  2  where manager <all (select manager from employee where ename = 'BLAKE')
+  3* and LOC = 'CHICAGO'
+and LOC = 'CHICAGO'
+    *
+ERROR at line 3:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select eno, ename, job, dno, manager from employee
+  2* where manager <all (select manager from employee where ename = 'BLAKE')
+SQL> select loc from department
+  2  
+SQL> 
+SQL> select loc from department;
+
+LOC                                                                                                                     
+--------------------------                                                                                              
+NEW YORK                                                                                                                
+DALLAS                                                                                                                  
+CHICAGO                                                                                                                 
+BOSTON                                                                                                                  
+
+SQL> 

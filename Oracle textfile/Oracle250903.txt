@@ -1,0 +1,225 @@
+Database - data의 모음, 복수형
+Data - 데이텀의 모음, 복수형
+Datum - 데이터 1건
+
+ < DBMS의 역사 >
+ - 개념은 1963년대부터 시작
+ - 사용은 1970년대부터 시작
+
+ < DBMS >
+ - DataBase Management System, 데이터베이스 관리 시스템
+ - 종류: 객체지향 데이터베이스, 네트워크 데이터베이스, 관계형 데이터베이스, NoSQL(MongoDB, Casandra ....)....
+
+ < RDBMS >
+ - Relational DataBase Management System, 관계형 데이터베이스 관리 시스템
+ - 종류(Vender): Oracle, MS-SQL(SQL-Server), MySQL, PostgreSQL, MariaDB ...
+ - Relation: table(테이블)
+ - 테이블 형태로 데이터를 저장하여 관리하는 데이터베이스 관리 시스템
+
+ < SQL >
+ - Structured Query Language, 구조화된 질의 언어
+ - RDBMS를 다룰 때 사용하는 언어
+ - 표준 SQL을 사용하고, 각 회사마다 각각의 기능을 추가하여 사용
+
+ < SQL의 종류 >
+ 1. DDL (Data Definition Language, 데이터 정의어) 
+ - 테이블을 생성하고, 변경하고, 삭제하는 등의 작업을 하는 언어
+ - create table, alter table, drop table
+
+ 2. DCL (Data Control Language, 데이터 제어어)
+ - 사용자를 생성하고, 삭제하고, 관리하는 등의 작업을 하는 언어
+ - 주로 DBA(DataBaseAdminstrator, 데이터베이스 관리자) 가 사용하는 언어
+ - grank, revoke ...
+
+ 3. TCL (Transcation Control Language, 트랜잭션 제어어)
+ - 트랜잭션 작업을 하는 언어
+ - commit, rollback , savepoint
+
+ 4. DML (Data Manipulation Language, 데이터 조작어)
+ - 테이블에 데이터를 추가, 수정, 삭제, 조회하는 등의 작업을 하는 언어
+ - SQL에서 가장 많이 사용하는 언어
+ - 개발자가 가장 많이 사용하는 언어 
+ - insert, update, delete, select ...
+
+ < 공부하는 순서 >
+ -> DML -> DDL -> DCL -> TCL
+
+ < SQL을 사용할 때 주의할 점 >
+ 1. 키워드(예약어)는 영어의 대문자와 소문자를 구분하지 않음.
+ - 수업에서는 소문자를 사용할 예정
+ 2. 영어, 숫자를 사용하고, 기호 중에서는 ( _ , 언더바 )를 사용할 것을 권장
+ 3. 첫글자로는 숫자를 사용하지 않음.
+ 4. 한글, 공백, _ (언더바) 이외의 다른 특수기호는 사용하지 않을 것을 권장
+ 5. 하나의 명령은 반드시 ;(세미콜론)으로 끝나야 함.
+ 6. SQL에서는 문자와 문자열의 구분이 없고, 모든 문자를 홀따옴표로 감싸야 함.
+ - 문자열에서 쌍따옴표는 사용할 수 없음. 
+
+ < Oracle 개발 환경 >
+ - 최신 버전: 23c -> 23ai
+ - 실무사용버전: 9, 11, 18
+ - 교육용(express) 버전: 11, 18 제공
+ - 수업 환경: Oracle Express 11을 사용하고 있음.
+
+ < Oracle DB server >
+ 1. CLI 환경
+ - CLI(Command-Line Interface)  -> 지금부터 몇일간
+ - CLI 장점: 서버에서 바로 동작하므로 , 속도가 빠름
+ - CLI 단점: 파일로 저장되지 않음, 수정이 용이하지 않음, 인텔리센스 기능이 없다. 
+ - CLI 환경을 알아야 하는 이유: 대부분의 회사에서 DB 서버는 CLI 환경에서 운영되는 경우가 많음.
+ 
+ 2. GUI 환경
+ - GUI(Graphic User Interface) -> 다음주부터
+ - Oracle 서버를 편리하게 다룰 수 있도록 툴을 사용
+ - GUI 장점: 파일로 저장 가능, 수정 용이, 인텔리센스 기능이 있음
+ - GUI 단점: 서버와 저장 환경이 다를 수 있음, 때로는 동작하는 시간이 소요되기도 함.
+
+############################################################################################
+
+ < 명령 프롬프트 창 >
+ - cmd창 , dos(도스) 창
+ - 단축키 : cmd
+
+ < 오라클 계정 >
+ 1. 관리자 계정: sys, system
+ 2. 사용자 계정: 개발자가 만들어 사용하는 계정
+ - 공통 사용자 계정: hm01
+
+ < 사용자 계정 생성 >
+ - 관리자가 만들어 개발자에게 사용하도록 허락하는 계정
+ - create user hm02 identified by 1234
+ - grant connect, resource, dba to hm02; // 관리자와 같은 권한
+
+ < 사용자 계정 삭제 >
+ - drop user hm02;
+
+ [ 오라클 명령 ]
+ 1. 오라클 접속
+ - sqlplus system/1234 -> 관리자로 접속
+ - sqlplus hm01/1234  -> 사용자로 접속
+
+ 2. 오라클 접속 해제 
+ - exit
+
+ 3. 접속한 사용자 확인
+ - show user;
+
+ 4. @emp.sql
+ - 파일 전체의 내용을 실행
+
+ 5. 테이블의 구조를 확인
+ - desc employee;
+
+ 6. 테이블의 데이터를 확인
+ - select * from employee;
+
+ 7. 라인수 조정, 페이지수 조정
+ - set linesize 120; -> 한 라인의 글자수를 120글자로 조정(기본값: 80) 
+ - set pagesize 20; -> 한 페이지에 라인수를 20으로 조정(기본값: 14)
+ 
+ < 수업에서 사용할 3개의 테이블 >
+ - employee(사원), department(부서), salgrade(연봉 등급)
+ 1. employee 테이블
+ - 8개의 필드와 14개의 레코드를 가짐
+ - eno: 사번
+ - ename: 이름
+ - job: 업무(직무)
+ - manager: 관리자(직장상사)의 사번
+ - hiredate: 입사일
+ - salary: 연봉
+ - commision: 성과급
+ - dno: 부서번호
+
+ 2. department 테이블
+ - dno: 부서번호
+ - dname: 부서이름
+ - loc: 부서의 지역명
+
+ 3. salgrade 테이블
+ - grade: 등급
+ - losal: 최저연봉
+ - hisal: 최고연봉
+
+ < 테이블의 용어 >
+ - 열: 컬럼(column), 필드(field), 속성(attribute)
+ - 행: 로우(row), 데이터(data), 레코드(record)
+
+ < 오라클에서의 데이터 타입 >
+ 1. 숫자
+ - 정수: number(자릿수)
+ - 실수: number(전체자릿수, 소수점이하 자릿수)
+ 2. 문자(문자열)
+ - 고정형: char(자릿수), 크기가 고정됨.
+ - 가변형: varchar2(자릿수), 크기가 가변적임
+ - SQL에서는 문자와 문자열의 구분이 없음.
+ - SQL에서는 반드시 홀따옴표를 사용함. (쌍따옴표는 사용 불가)
+ 3. 날짜
+ - date: 날짜와 시간을 표현
+ - timestamp: date 타입을 확장하여 사용하고, 밀리 세컨드로 표현 가능
+ - 날짜는 반드시 홀따옴표로 감싸서 사용, 년월일은 / 또는 -로 구분, 시분초는 : 으로 구분해서 사용
+ 4. 대량의 데이터 타입
+ - BLOB(BInary Large OBject): 대용량의 바이너리 데이터를 저장하는 타입, 최대크기: 128TB
+ - CLOB(Character Large OBject): 대용량의 텍스트 데이터를 저장하는 타입, 최대크기: 128TB
+
+ < null과 not null의 구분 >
+ - null: 데이터가 없는 경우, 필드에 값을 입력하지 않을 수도 있음을 의미.
+ - not null: 데이터가 있는 경우, 필드에 값을 반드시 입력해야 함을 의미.
+ 
+ < SELECT 문>
+ 1. select 구문
+ - 테이블에 저장된 데이터를 조회할 때 사용하는 구문
+
+ 2. select 구문의 형식
+ - 6개의 절로 구성
+ - select와 from절은 필수
+ - where, group by, having, order by절은 생략 가능
+ - 반드시 순서는 지켜야 함.
+
+ - select 필드명, 필드명 ....
+ - from 테이블명, 테이블명 ....
+ - where 조건식
+ - group by 그룹할 필드명
+ - having 그룹에 대한 조건식
+ - order by 정렬할 필드명
+ # 정렬기준: 오름차순 asc
+ # 정렬기준: 내림차순 desc
+
+ 3. where, having 절에서 사용하는 연산자
+ - 산술 연산자: +, -, *, /(전체 결과), 나머지 연산자는 없음.
+ - 비교 연산자: >, >=, <, <=, =(equal), <>(not equal, !=, ^= 은 대부분 인정해줌)
+ - 논리 연산자: and, or, not
+ - and 연산: between A and B (A와 B 사이, A, B도 포함) -> 권장
+ - or 연산: in (A, B, C ...) -> 권장하는 방법
+
+######################################################################################################################
+ < SELECT문 확인 학습 >
+ *: 모든 필드
+ 문제1) 사원 테이블의 모든 정보를 확인하시오.
+ 문제2) 사원 테이블에서 사번, 사원명, 연봉을 확인하시오.
+ 문제3) 사원 테이블에서 연봉이 2000이상인 사원의 정보를 확인하시오.
+ 문제4) 사원 테이블에서 모든 정보를 부서번호를 기준으로 오름차순으로 출력하시오. 
+ select * from employee order by dno asc(내림차순 desc)
+
+ - select, from, where, order by절을 사용하는 문제
+ 문제5) 사원명이 SCOTT인 사원의 정보를 확인하시오.
+ select * from employee where ename = 'SCOTT';
+ 문제6) 연봉이 1500이상인 사원의 사번, 사원명, 연봉을 확인하시오. 
+ select * from employee where  salary >= 2000 and salary <=3000;
+ 문제7) 연봉이 2000이상이고 3000이하인 사원의 정보를 확인하시오.
+ select * from employee where  salary between 2000 and 3000
+ 문제8) 부서번호가 20 또는 30 또는 40번 부서에서 근무하는 사원의 정보를 확인하시오.
+ 문제9) 부서번호가 10번이고, 업무가 manager인 사원의 정보를 조회하시오.
+ 문제10) 부서번호가 10번이거나, 업무가 manager인 사원의 정보를 조회하시오.
+ 문제11) 10번 부서가 아닌 부서에서 근무하는 사원의 정보를 조회하시오.
+ 문제12) 입사일이 1981년인 사원의 정보를 조회하시오.
+ 문제13) 업무가 CLERK, ANALYST, MANAGER인 사원의 정보를 연봉의 내림차순으로 조회하시오.
+ 문제14) 10번 또는 20번 부서에서 근무하는 사원중에서 연봉이 2000미만인 사원의 정보를 부서번호의 오름차순으로 조회하시오.
+ 문제15) 부서번호가 30번이고, 연봉이 2000 이상인 사원의 사번, 사원명, 업무, 연봉, 부서번호를 조회하시오.
+
+
+
+
+
+
+
+
+

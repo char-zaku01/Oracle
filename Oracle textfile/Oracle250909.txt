@@ -1,0 +1,372 @@
+ < 서브쿼리의 종류 >
+ 1. 단일행 서브쿼리 - 서브쿼리의 결과가 오직 1개인 서브쿼리
+ 2. 다중행 서브쿼리 - 서브쿼리의 결과가 한개 이상인 서브쿼리
+
+ < 서브쿼리의 종류에 따라 연산자 >
+ 1. 단일행 서브쿼리
+ - =, <>, >, >=, <, <=
+ 2. 다중행 서브쿼리
+ - in : 메인쿼리의 비교조건이 서브쿼리의 결과 중에서 하나라도 일치할 때 사용, =any
+ - all : 메인쿼리의 비교조건이 서브쿼리의 결과를 모두 만족할 때 사용
+ --- >all : 메인쿼리가 서브쿼리의 모든 결과보다 크면 참.
+ --- <all : 메인쿼리가 서브쿼리의 모든 결과보다 작으면 참.
+ - any : 메인쿼리의 비교조건이 서브쿼리의 결과를 하나라도 만족할 때 사용, any 대신에 some을 사용할 수도 있음, 대개는 any를 사용함.
+ --- >any : 메인쿼리가 서브쿼리의 결과보다 하나라도 크면 참.
+ --- <any : 메인쿼리가 서브쿼리의 결과보다 하나라도 작으면 참.
+ - exists : 메인쿼리가 서브쿼리의 결과를 만족하는 값이 존재하는지의 여부를 확인
+
+ < 서브쿼리 문제를 해결하는 단계 >
+ 1. 서브쿼리를 사용하는 문제인지를 파악
+ 2. 단일행 서브쿼리인지 다중행 서브쿼리 문제인지를 파악
+ 3. 다중행 서브쿼리일 때는 any와 all중에서 어떤 것을 사용할지를 파악
+
+ - 다중행 서브쿼리
+ 문제1) 부서별 최소연봉을 받는 사원의 사번, 사원명, 부서번호, 연봉을 출력하시오.
+
+ - 에러 발생 -> in 연산자를 = 연산자로 잘못 사용했을 때 
+ - 다중행 서브쿼리 문제를 단일행 서브쿼리 연산자를 사용하여 풀었을 때 발생하는 에러
+ - ORA-01427: single-row subquery returns more than one row
+
+ select eno, ename, job, dno, salary from employee
+ where salary in (select min(salary) from employee group by dno)
+
+ - 다중행 서브쿼리
+ 문제2) 업무가 SALSEMAN이 아니면서, 업무가 SALESMAN인 모든 사원보다 연봉이 작은 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+ select eno, ename, job, salary from employee
+ where salary <all (select salary from employee where job = 'SALESMAN')
+ and job <> 'SALESMAN'
+ order by salary asc
+
+ - 다중행 서브쿼리
+ 문제3) 업무가 SALESMAN이 아니면서, 업무가 SALESMAN인 임의의 사원보다 연봉이 작은 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+ select eno, ename, job, salary from employee
+ where salary <any (select salary from employee where job = 'SALESMAN')
+ and job <> 'SALESMAN'
+ order by salary asc
+
+ - 다중행 서브쿼리
+ 문제4) 사원명에 K가 포함된 사원과 같은 부서에서 근무하는 사원의 사번, 사원명, 부서번호를 출력하시오.
+ select eno, ename, dno from employee
+ where dno in (select dno from employee where ename like '%K%')
+
+ - 다중행 서브쿼리
+ 문제5) 부서별 최저연봉이 30번 부서의 최저연봉보다 큰 부서번호, 최저연봉을 출력하시오.
+select dno, min(salary) from employee
+group by dno 
+having min(salary) > (select min(salary) from employee where dno = 30)
+
+ - 다중행 서브쿼리
+ 문제6) 업무가 ANALYST인 모든 사원보다 연봉이 작으면서, ANALYST가 아닌 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+select eno, ename, job, salary from employee
+where salary <all (select salary from employee where job = 'ANALYST')
+
+ - 다중행 서브쿼리
+ 문제7) 업무가 ANALYST인 임의의 사원보다 연봉이 작으면서, ANALYST가 아닌 사원의 사번, 사원명, 업무, 연봉을 출력하시오.
+select eno, ename, job, salary from employee
+where salary <any (select salary from employee where job = 'ANALYST')
+
+ - 단일행 서브쿼리 + 단일행 서브쿼리
+ 문제8) 사원의 평균연봉보다 많은 연봉을 받고, 이름에 S가 포함된 사원과 같은 부서에서 근무하는 사원의 사번, 사원명, 연봉, 부서번호를 출력하시오.
+ select eno, ename, salary, dno from employee
+ where salary > (select avg(salary) from employee)
+ and dno in (select dno from employee where ename like '%S%')
+ 
+ 문제9) CHICAGO 지역에서 근무하는 사원들 중에서 BLAKE가 관리자인 사원의 사번, 사원명, 업무, 부서번호, 관리자번호를 출력하시오.
+ - 방법1 - 단일행 서브쿼리 + 단일행 서브쿼리
+ select eno, ename, job, dno, manager from employee
+ where dno = (select dno from department where loc = 'CHICAGO')
+ and manager = (select eno from employee where ename = 'BLAKE')
+
+ - 방법2 - 서브쿼리 + 조인
+ select eno, ename, job, e.dno, manager
+ from employee e, department d
+ where e.dno = d.dno
+ and loc = 'CHICAGO'
+ and manager = (select eno from employee where ename = 'BLAKE') 
+
+ - 다중행 서브쿼리
+ 문제10) 모든 부서별 평균연봉보다 많은 연봉을 받는 사원의 사번, 사원명, 연봉, 부서번호를 출력하시오.
+ select eno, ename, salary, dno from employee
+ where salary >all (select avg(salary) from employee group by dno)
+
+ - 다중행 서브쿼리
+ 문제11) 어느 부서별 최고연봉보다 많은 연봉을 받는 사원의 사번, 사원명, 연봉, 부서번호를 출력하시오.
+ select eno, ename, salary, dno from employee
+ where salary >any (select max(salary) from employee group by dno)
+
+ - 단일행 서브쿼리 + 단일행 서브쿼리
+ 문제12) FORD 사원과 관리자와 부서번호가 같은 사원의 사번, 사원명, 관리자번호, 부서번호를 출력하시오.
+ - 방법1 - 단일행 서브쿼리 + 단일행 서브쿼리
+ select eno, ename, manager, dno from employee
+ where manager = (select eno from employee where ename = 'FORD')
+ and dno = (select dno from employee where ename = 'FORD')
+
+ 방법2 - 다중열 서브쿼리 -> 동일한 서브쿼리에 대해서 열이 2개 이상일 때
+ select eno, ename, manager, dno from employee
+ where (manager,dno) = (select eno,dno from employee where ename = 'FORD')
+
+ - exists : 메인쿼리가 서브쿼리의 결과를 만족하는 값이 존재하는지의 여부를 확인
+ 문제13) 연봉이 3000이상인 사원이 존재할 때, 모든 사원의 사번, 사원명, 연봉을 출력하시오.
+ -> 연봉이 3000이상인 모든 사원의 연봉을 확인할 수 있음.
+ select eno, ename, salary from employee
+ where exists (select * from employee where salary >= 3000)
+
+ 문제14) 연봉이 6000이상인 사원이 존재할 때, 모든 사원의 사번, 사원명, 연봉을 출력하시오.
+ -> 연봉이 6000이상인 사원이 존재하지 않으므로, 사원의 연봉을 확인할 수 없음.
+ select eno, ename, salary from employee
+ where exists (select * from employee where salary >= 6000)
+
+###############################################################################################################################
+ [ 서브쿼리의 다양한 활용 ]
+ < 서브쿼리의 사용 위치에 따른 분류 >
+ 1. 조건절(where, having) 에서 사용하는 서브쿼리
+ - 일반적으로 가장 많이 사용하는 서브쿼리의 방법
+ - 70% ~ 80% 비율로 사용
+
+ 2. from절에서 사용하는 서브쿼리 -> 인라인 뷰(Inline view)
+ - 장점 : 데이터의 양이 많을 때 처리속도가 빠름 
+ - 단점 : 가독성이 떨어짐
+
+ 3. select 절에서 사용하는 서브쿼리 - 스칼라 서브쿼리(Scalar Subquery)
+ - 장점 : 데이터의 양이 많을 때 처리속도가 빠름 
+ - 단점 : 가독성이 떨어짐
+
+ < 서브쿼리의 사용 방법에 따른 분류 >
+ 1. 다중행 서브쿼리
+ - 서브쿼리의 결과가 1개 이상인 서브쿼리
+
+ 2. 다중열 서브쿼리 
+ - 같은 조건의 서브쿼리가 여러 개일 때 구하고자 하는 컬럼의 개수가 2개 이상인 서브쿼리
+
+ 3. 상호연관 서브쿼리
+ - 서브쿼리에서 메인쿼리를 사용하고, 다시 서브쿼리의 결과를 메인쿼리로 되돌려 주는 서브쿼리
+ - 단점 : 가독성이 떨어짐, 처리속도도 느림
+ - 추천하는 방법은 아님.
+
+ - 인라인뷰
+ 문제1) 사원테이블에서 사번의 4번째, 6번째 열의 사원의 사번, 사원명, 연봉, 부서번호를 확인하시오.
+ select *
+ from (select rownum a, eno,ename,salary, dno from employee)
+ where a = 4 or a = 6
+ order by salary desc
+
+ 문제2) 10번 부서에서 근무하는 사원의 사번, 사원명, 부서번호, 지역명을 출력하시오.
+ - 1번 방법 -> 조인 
+ - 장점 : 가독성이 좋음.
+ - 단점 : 처리속도가 떨어짐.
+ select eno, ename, e.dno, loc
+ from employee e, department d
+ where e.dno = d.dno
+ and e.dno = 10;
+
+ - 2번 방법 -> 조인 + 인라인뷰
+ - 장점 : 처리속도가 좋아짐.
+ - 단점 : 가독성이 떨어짐.
+ select eno, ename, e.dno, loc
+ from (select * from employee where dno = 10) e, department d
+ where e.dno = d.dno
+
+ - 3번 방법 -> 조인 + 인라인뷰 + with절 사용 -> 최신 방법
+ - with절 : from절에서 사용하는 인라인뷰로 위로 올려 정리하는 방법
+ - 장점 : 처리속도가 빨라짐.
+ - 단점 : 가독성이 좋아짐.
+ with
+ e as (select * from employee where dno =10), d as (select * from department)
+ select eno, ename, e.dno, loc
+ from e, d
+ where e.dno = d.dno
+
+ - 스칼라 서브 쿼리
+ 문제3) 모든 사원의 사번, 사원명, 업무, 연봉, 연봉등급, 부서번호, 부서명을 출력하시오.
+ - 1번 방법 - 조인 2개 (이퀴 조인 + 넌이퀴 조인)
+ - 장점 : 가독성이 좋음
+ - 단점 :  처리속도가 떨어짐
+ select eno, ename, job, salary, grade, e.dno, dname
+ from employee e, department d, salgrade s
+ where e.dno = d.dno
+ and salary between losal and hisal
+
+ - 2번 방법 - 스칼라 서브쿼리
+ - 장점 : 처리속도가 빨라짐.
+ - 단점 : 가독성이 빨라짐.
+ select eno, ename, job, salary, 
+ (select grade from salgrade where e.salary between losal and hisal) GRADE,
+ dno
+ (select dname from department d where e.dno = d.dno) DNAME
+ from employee e
+
+ - 상호연관 서브쿼리
+ 문제4) 최저연봉보다 많은 연봉을 받는 사원의 정보를 부서의 오름차순, 연봉의 내림차순으로 정렬하여 출력하시오.
+ - 1번 방법
+ select salary, dno from employee
+ where dno in (select dno from employee group by dno) 
+ and salary in (select min(salary) from employee group by dno)
+ order by dno, salary asc
+
+ - 2번 방법
+ select salary, dno from employee
+ where (dno, salary) in (select dno, min(salary) from employee group by dno)
+ order by dno, salary asc
+
+ - 3번 방법 - 상호연관 서브쿼리
+ - 서브쿼리에서 메인쿼리를 사용하고, 다시 서브쿼리의 결과를 메인쿼리로 돌려주는 쿼리
+ select dno, salary employee e1
+ where salary = (select min(salary) from employee e2 where e1.dno = e2.dno)
+ order by dno, salary asc
+
+#############################################################################################################################
+ < SQL을 사용할 때 필요한 프로그램 >
+ 1. SQL 서버 -> Oracle, MySQL, PostgreSQL, MariaDB . . . .
+ - 장점 : 처리속도가 빠름, 실무현장 상황과 비슷
+ - 단점 : 파일로 저장 불가(Oracle만 예외), 편집이 불가(Oracle만 예외)
+
+ 2. SQL IDE (SQL 사용 툴)
+ - SQL 서버를 편리하게 다루기 위한 소프트웨어
+ - ex) HeidiSQL, DBeaver . . .
+ - SQLDeveloper : Oracle은 자체적으로 제공하는 툴 
+
+ 3. SQLDeveloper
+ - 장점 : 파일로 저장 가능, 편집이 가능
+ - 단점 : 처리 속도가 느림, 갈수록 속도가 느림, 자동저장이 되지 않음. 실행결과는 저장불가.
+ - 주의할 점 : 수시로 저장할 것
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
